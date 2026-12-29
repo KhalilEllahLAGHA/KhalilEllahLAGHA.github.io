@@ -20,9 +20,8 @@ pages created in this session. This update has not been published.
 - Share preview refreshed with the correct name and availability. Page metadata
   and image/link accessible labels follow the selected language.
 
-The portrait is a 640 × 800 WebP display copy of
-`Documents/assets/photo-2026-09-30.png` (32,558 bytes). It preserves the original
-proportions and likeness. Project image previews reuse the existing project assets.
+The portrait used for this release was retired on 29 December 2026.
+Project image previews reuse the existing project assets.
 Existing CVs, public reports, and approved evidence documents were not rebuilt.
 
 ## Verification

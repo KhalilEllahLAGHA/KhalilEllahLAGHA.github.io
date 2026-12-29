@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from project_views import refresh_homepage, render_views
+from interactive_projects import GRID, PLC, single_line, ladder
 
 
 PAGES = [
@@ -1078,6 +1079,14 @@ PAGES = [
 ]
 
 
+# Keep each engineering project in the navigation once.
+PAGES = [GRID] + sorted(PAGES, key=lambda p: [
+    "foc-induction-motor", "pemfc-internship", "power-grid-analysis",
+    "winding-flux-analysis", "dc-motor-cascade-control",
+    "power-electronics-labs", "mlp-backpropagation"
+].index(p["slug"])) + [PLC]
+
+
 def clean(value):
     return escape(str(value), quote=True)
 
@@ -1527,7 +1536,12 @@ def render(page, next_page):
     slug = page["slug"]
     title_fr, title_en = page["title"]
     canonical = f"https://khalilellahlagha.github.io/projects/{slug}.html"
-    hero_image = f"https://khalilellahlagha.github.io/assets/projects/{page['hero_image'][0]}"
+    if page.get("interactive"):
+        diagram = single_line() if page["interactive"] == "grid" else ladder()
+        hero_image = "https://khalilellahlagha.github.io/assets/og.png?v=b1c8dd95b941"
+    else:
+        diagram = render_views(slug, "story", page["hero_image"])
+        hero_image = f"https://khalilellahlagha.github.io/assets/projects/{page['hero_image'][0]}"
     extra_stylesheet = (
         f'<link rel="stylesheet" href="{clean(page["stylesheet"])}?v={asset_version(page["stylesheet"])}">'
     ) if page.get('stylesheet') else ''
@@ -1573,6 +1587,10 @@ def render(page, next_page):
   <meta property="og:image" content="{clean(hero_image)}">
   <meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
   <meta name="theme-color" content="#090e1c">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/type.css?v={asset_version('../css/type.css')}">
+  <link rel="stylesheet" href="../css/diagrams.css?v={asset_version('../css/diagrams.css')}">
+  <script defer src="../js/diagrams.js?v={asset_version('../js/diagrams.js')}"></script>
   <link rel="stylesheet" href="../css/project-views.css?v={asset_version('../css/project-views.css')}"><script defer src="../js/project-views.js?v={asset_version('../js/project-views.js')}"></script>
   <link rel="stylesheet" href="project.css?v={asset_version('project.css')}"><script src="project.js?v={asset_version('project.js')}" defer></script>{extra_stylesheet}
 </head>
@@ -1582,7 +1600,7 @@ def render(page, next_page):
   <header class="topbar"><div class="topbar-inner">
     <a class="brand" href="../index.html#projets"><span class="mark" aria-hidden="true">KL</span><span>{translated(('Lagha Khalil','Khalil Lagha'))}</span></a>
     <span class="topbar-title">{translated(('Carnet de projet','Project story'))}</span>
-    <div class="top-actions"><button class="icon-btn lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="icon-btn theme-toggle" type="button" aria-label="Passer au thème clair" aria-pressed="true">◐</button></div>
+    <div class="top-actions"><button type="button" class="icon-btn motion-button" data-motion-button aria-label="Suspendre les animations" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause-bars" d="M8 5V19M16 5V19"/><path class="play-icon" d="M7 4L20 12L7 20Z"/></svg></button><button class="icon-btn lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="icon-btn theme-toggle" type="button" aria-label="Passer au thème clair" aria-pressed="true">◐</button></div>
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="page-title"><div class="container">
@@ -1592,7 +1610,7 @@ def render(page, next_page):
         <p class="lede">{translated(page['summary'])}</p>
         <div class="hero-actions"><a class="button primary" href="#problem">{translated(('Découvrir le projet ↓','Explore the project ↓'))}</a>{report_action}</div>
         <div class="hero-index"><span>{translated(page['scope'])}</span></div>
-      </div>{render_views(slug, 'story', page['hero_image'])}</div>
+      </div>{diagram}</div>
     </div></section>
     <section class="metric-band" aria-label="Repères du projet" data-label-fr="Repères du projet" data-label-en="Project highlights"><div class="container metrics">{metrics}</div></section>
     <div class="container story-shell">
@@ -1608,7 +1626,16 @@ def render(page, next_page):
 
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
-    refresh_homepage(here.parent / "index.html")
+    home = here.parent / "index.html"
+    refresh_homepage(home)
+    content = home.read_text(encoding="utf-8")
+    import re
+    for slug, markup in (("grid", single_line()), ("ladder", ladder())):
+        content = re.sub(f"<!-- {slug} begin -->.*?<!-- {slug} end -->",
+                         f"<!-- {slug} begin -->{markup}<!-- {slug} end -->", content, flags=re.S)
+    content = re.sub(r'((?:css/(?:type|diagrams)\.css|js/diagrams\.js))\?v=[a-f0-9]+',
+                     lambda m: m[1]+"?v="+asset_version("../"+m[1]), content)
+    home.write_text(re.sub(r"[ \t]+$", "", content, flags=re.M), encoding="utf-8")
     for index, page in enumerate(PAGES):
         destination = here / f"{page['slug']}.html"
         destination.write_text(render(page, PAGES[(index + 1) % len(PAGES)]), encoding="utf-8")

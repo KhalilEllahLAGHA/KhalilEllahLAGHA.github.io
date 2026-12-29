@@ -22,8 +22,9 @@
   if (window.PAGE_TITLES) { TITLES = Object.assign({}, TITLES, window.PAGE_TITLES); }
 
   var EN = {
+    'm1.grade': '15.43',
     'pemfc.meta': 'GIPSA-lab · Research internship',
-    'pemfc.h': 'PEMFC internship at GIPSA-lab',
+    'pemfc.h': 'PEM fuel cell modelling and control',
     'pemfc.p': 'I compared the model with measured cell voltages and simulated PI control of the stack current through a boost converter.',
     'pemfc.metric': '10 cells',
     'pemfc.metric.label': 'PEM fuel cell stack',
@@ -56,9 +57,9 @@
     'proj.report': 'PDF report',
     'proj.intro': 'Seven projects exploring energy conversion, machines, power grids and AI. Open a project to follow the method, the results and their limits.',
     'focus.field': 'Electrical engineering and power systems',
-    'focus.intro': 'Power electronics · Power grids · Motor control',
+    'focus.intro': 'My work focuses on power electronics, electrical grids and motor control.',
     'focus.projects': 'Selected projects',
-    'focus.gallery': 'Explore the diagrams, then switch to the simulation results or bench measurements for each project.',
+    'focus.gallery': 'Choose a field or explore the diagrams and results directly.',
     'proj.overline': 'Selected work',
     'cta.projects': 'Explore my projects',
     'hero.scroll': 'Explore further ↓',
@@ -79,18 +80,14 @@
     'hero.subline': 'From power electronics to motor control: I connect models, simulations and experiments to understand electrical energy systems.',
     'chip1': 'Power electronics', 'chip2': 'EV / powertrain', 'chip3': 'Electrical grids', 'chip4': 'AI applied to power systems',
     'cta.contact': 'Contact me',
-    'cta.cv': 'Detailed CV',
-    'cta.cvshort': 'Detailed CV',
-    'cta.cvats': 'Also available:',
-    'cta.cvdocx': 'Word version (.docx)',
-    'cta.cvats2': 'ATS CV for online applications (2 pages)',
-    'cta.cvatsShort': 'ATS CV',
-    'docs.cv.detailed': 'Detailed CV', 'docs.cv.ats': 'ATS CV',
-    'docs.cv.detailed.format': 'Two pages, including a full page of engineering projects.',
-    'docs.cv.ats.format': 'Two pages in a single column for online applications.',
+    'cta.cv': 'View my CV',
+    'cta.cvshort': 'View my CV',
+    'docs.cv.title': 'Electrical engineering CV',
+    'docs.cv.info': 'Education, internships and engineering projects · English PDF · 2 pages',
+    'docs.cv.action': 'Download CV',
     'hero.work': 'Authorized to work in France',
     'about.title': 'About',
-    'about.p1': 'My common thread: understand an electrical system, build its model and compare the result with simulation or experiment. After completing four of five years in the Electrical Engineering programme at ENP Algiers, I joined UGA to specialise in electrical energy systems.',
+    'about.p1': 'After completing four years at École Nationale Polytechnique in Algiers, I joined Université Grenoble Alpes to specialise in electrical energy systems. I like to start with a practical question, build a model and check it against measurements or an independent simulation.',
     'stat1v': '2nd', 'stat1l': 'out of 20 in M1 EEA (UGA)', 'stat2l': 'M1 annual average', 'stat3l': 'English',
     'edu.title': 'Education',
     'e1.h': 'M2 CSEE — Electrical Energy Systems Design', 'e1.badge': 'In progress',
@@ -118,37 +115,37 @@
     'x4.report': 'Internship report — power grids',
     'proj.title': 'Ideas, put to the test.', 'proj.flag': 'Flagship project', 'proj.explore': 'Explore the project',
     'p1.meta': 'MATLAB · Individual project', 'p1.h': 'Power grid analysis',
-    'p1.p': 'From network matrices to power flow and stability: three methods compared on the same systems.',
+    'p1.p': 'I built a MATLAB app to compare three power flow algorithms on test networks ranging from 3 to 118 buses.',
     'p1.t3': 'Transient stability',
     'p1.r2': 'Project report',
     'repo.soon': '· soon',
     'repo.soon2': 'soon',
     'files.label': 'View the files',
     'p2.meta': 'Python / PyQt · Team project', 'p2.h': 'Winding & magnetic flux',
-    'p2.p': 'An application for configuring machine windings, calculating MMF and exploring flux through reluctance networks.',
+    'p2.p': 'I helped build a team application that generates a stator winding and computes its magnetic field using a reluctance network.',
     'p2.t2': 'Reluctance networks',
     'p3.h': 'Field-oriented control of an induction motor',
-    'p3.p': 'Field-oriented control of a 5 kW motor. A Simscape comparison of voltage and torque with SPWM, four-segment SVPWM, and seven-segment SVPWM.',
+    'p3.p': 'I compared three simulations of field-oriented control for a 5 kW motor, from a Python model to a switched IGBT inverter in Simscape Electrical.',
     'p3.r1': 'Project report',
     'p6.h': 'Cascade control of a DC motor',
-    'p6.p': 'Speed and current control studied with a block diagram, then simulated with a three-phase thyristor bridge.',
+    'p6.p': 'The speed loop sets the current reference. The inner loop adjusts the firing angle of the thyristor bridge.',
     'p6.r1': 'Project report',
     'p6.t1': 'DC motor',
     'p4.h': 'Siemens Step7 automation', 'p4.p': 'HMI and Ladder program for a machine start/stop cycle, in simulation.',
     'p7.meta': 'ENP · Collaborative labs',
-    'p7.h': 'Power electronics at the bench',
-    'p7.p': 'Diode rectification, a semi-controlled bridge, smoothing and commutation: connect calculations to measurements, with simulations in the first two labs.',
+    'p7.h': 'Rectification and filtering on the bench',
+    'p7.p': 'I compared oscilloscope traces with simulated rectifier waveforms and studied current smoothing.',
     'p7.t1': 'Rectification',
     'p7.r1': 'Three-phase diode rectifier',
     'p7.r2': 'Single-phase semi-controlled bridge',
     'p7.r3': 'Smoothing and commutation',
     'p8.r1': 'Lab report',
-    'p8.h': 'A neural network, from scratch',
-    'p8.p': 'Code backpropagation by hand and compare a didactic approach with a matrix implementation.',
+    'p8.h': 'Backpropagation in MATLAB',
+    'p8.p': 'I compared a step-by-step implementation of backpropagation with a vectorised version written without a machine learning library.',
     'p8.t1': 'Backpropagation',
     'p8.t2': 'Neural networks',
     'skills.title': 'Skills',
-    'sk.hint': 'Hover or tap a domain to see the detail.',
+    'sk.hint': 'Open a subject to see the tools and methods I use.',
     'sk.d1': 'Power conversion — practical experience',
     'sk.d1.detail': 'Topologies studied and used in projects or internships: buck, boost, three-phase rectification, two-level voltage-source inverters, PWM and SVPWM. Modelling and simulation in MATLAB/Simulink.',
     'sk.d2': 'Power conversion for the electrical grid',
@@ -161,7 +158,7 @@
     'sk.d6.detail': 'Practice: PI/PID and cascaded loops. Control-theory knowledge: LQR, observers and Kalman filtering.',
     'sk.d6.t3': 'Kalman filter', 'sk.d6.t4': 'Observers',
     'sk.d7': 'Industrial automation (PLC, HMI/SCADA)',
-    'sk.d7.detail': 'Contribution to an industrial HMI in Siemens TIA Portal; a simulated Ladder project in Step7. Knowledge: Ladder/SCL, Grafcet and HMI/SCADA.',
+    'sk.d7.detail': 'At EURL Lagha, I contributed to a monitoring interface in Siemens TIA Portal. I wrote the ladder logic for a separate STEP 7 simulation project.',
     'sk.d8': 'AI — foundations & laboratory work',
     'sk.sw': 'Software', 'sk.lc': 'Languages & certification',
     'sk.fr': 'French', 'sk.en': 'English', 'sk.ar': 'Arabic', 'sk.arlvl': 'native',
@@ -189,8 +186,7 @@
   if (window.PAGE_EN) { Object.assign(EN, window.PAGE_EN); }
 
   var CVP = Object.assign({
-    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=3e307e0f45b0', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=be899e9caaf5',
-    atsFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_ATS_FR.pdf?v=328536213efa', atsEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_ATS_EN.pdf?v=20159643f047'
+    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=31b4c6bba666', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=2db1726566b3'
   }, window.PAGE_CV || {});
 
   var EN_ARIA = { 'aria.nav': 'Main navigation', 'aria.menu': 'Menu', 'aria.chips': 'Areas of interest', 'aria.scroll': 'Scroll to About', 'aria.top': 'Back to top', 'aria.brand': 'Khalil Lagha — home', 'aria.profile': 'Profile at a glance', 'aria.filters': 'Filter projects' };
@@ -239,12 +235,10 @@
     d.querySelector('meta[property="og:description"]').content = descriptions[lang];
     d.querySelector('meta[property="og:locale"]').content = lang === 'fr' ? 'fr_FR' : 'en_US';
     d.querySelector('meta[property="og:locale:alternate"]').content = lang === 'fr' ? 'en_US' : 'fr_FR';
-    /* Design CV opens in a new tab, ATS CV downloads - both in the language currently displayed. */
+    /* Every CV link follows the current language. */
     d.querySelectorAll('.js-cv-design').forEach(function (a) {
       a.setAttribute('href', lang === 'fr' ? CVP.designFr : CVP.designEn);
-    });
-    d.querySelectorAll('.js-cv-ats').forEach(function (a) {
-      a.setAttribute('href', lang === 'fr' ? CVP.atsFr : CVP.atsEn);
+      a.setAttribute('hreflang', lang);
     });
     /* Report PDFs follow the displayed language (each link carries both paths). */
     d.querySelectorAll('.js-doc').forEach(function (a) {
@@ -324,7 +318,7 @@
 
   /* ==================== Scroll reveal ==================== */
 
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = root.dataset.motion === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var revealEls = d.querySelectorAll('.reveal');
 
   if (reduced || !('IntersectionObserver' in window)) {
@@ -338,7 +332,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 100px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
@@ -386,67 +380,32 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ==================== Card spotlight ==================== */
-
-  if (!reduced && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    d.querySelectorAll('.card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  /* Menu and disclosure controls work with keyboard, touch and pointer. */
+  d.querySelectorAll('.project-files').forEach(function (item) {
+    item.addEventListener('toggle',function () {
+      if (!item.open) return;
+      d.querySelectorAll('.project-files[open]').forEach(function (other) {
+        if (item !== other) other.open = false;
       });
     });
-
-    /* Hero grid brightens around the cursor */
-    var hero = d.querySelector('.hero');
-    if (hero) {
-      hero.addEventListener('mousemove', function (e) {
-        var r = hero.getBoundingClientRect();
-        hero.style.setProperty('--hx', (e.clientX - r.left) + 'px');
-        hero.style.setProperty('--hy', (e.clientY - r.top) + 'px');
-      });
-      hero.addEventListener('mouseleave', function () {
-        hero.style.setProperty('--hx', '-999px');
-        hero.style.setProperty('--hy', '-999px');
-      });
-    }
-  }
-
-  /* ==================== Stat count-up ==================== */
-
-  var counters = d.querySelectorAll('.stat strong[data-count]');
-  if (!reduced && 'IntersectionObserver' in window && counters.length) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) { return; }
-        cio.unobserve(entry.target);
-        var el = entry.target;
-        var target = parseFloat(el.getAttribute('data-count'));
-        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-        var node = el.firstChild; /* the number text node — <small> suffix stays intact */
-        if (!node || node.nodeType !== 3 || isNaN(target)) { return; }
-        var t0 = null;
-        function step(ts) {
-          if (t0 === null) { t0 = ts; }
-          var p = Math.min((ts - t0) / 1100, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          node.nodeValue = (target * eased).toFixed(dec).replace('.', ',');
-          if (p < 1) { requestAnimationFrame(step); }
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { cio.observe(el); });
-  }
+    item.addEventListener('keydown',function (e) {
+      if (e.key === 'Escape') { item.open = false; item.querySelector('summary').focus(); }
+    });
+  });
+  d.addEventListener('click',function (e) {
+    d.querySelectorAll('.project-files[open]').forEach(function (item) {
+      if (!item.contains(e.target)) item.open = false;
+    });
+  });
 
   /* ==================== Skill domain expand/collapse ==================== */
 
-  /* Hover already reveals the panel via CSS on precise pointers; click/tap
-     pins it open so touch screens and keyboard users (Enter/Space) can see it too. */
   d.querySelectorAll('.sd-toggle').forEach(function (btn) {
+    btn.closest('.sd').querySelector('.sd-panel').hidden = true;
     btn.addEventListener('click', function () {
       var li = btn.closest('.sd');
       var open = li.classList.toggle('is-open');
+      li.querySelector('.sd-panel').hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
     });
   });
@@ -473,8 +432,12 @@
   var activeFilter = 'all';
   function updateFilterStatus() {
     if (!filterStatus) { return; }
+    d.querySelector('.project-grid').dataset.filter = activeFilter;
+    d.querySelector('.filter-count').textContent = String(projectCards.length).padStart(2,'0');
     var count = Array.from(projectCards).filter(function (card) { return !card.hidden; }).length;
-    filterStatus.textContent = root.lang === 'en' ? count + ' projects shown' : count + ' projets affichés';
+    filterStatus.textContent = root.lang === 'en'
+      ? (count === 1 ? '1 project shown' : count + ' projects shown')
+      : (count === 1 ? '1 projet affiché' : count + ' projets affichés');
   }
   if (filterButtons.length) {
     d.querySelector('.project-filters').hidden = false;
@@ -485,6 +448,7 @@
         projectCards.forEach(function (card) {
           card.hidden = activeFilter !== 'all' && card.dataset.category.split(' ').indexOf(activeFilter) === -1;
           if (!card.hidden) { card.classList.add('in'); }
+          else { const f=card.querySelector('.project-files'); if(f) f.open=false; }
         });
         updateFilterStatus();
         onScroll();
@@ -492,6 +456,17 @@
     });
     updateFilterStatus();
   }
+
+  function revealAnchor() {
+    var id = location.hash.slice(1);
+    var target = id && d.getElementById(id);
+    if (target && target.matches('.project-card') && target.hidden) {
+      d.querySelector('.project-filter[data-filter="all"]').click();
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange', revealAnchor);
+  window.addEventListener('pageshow', revealAnchor);
 
   /* ==================== Init ==================== */
 

@@ -1,0 +1,64 @@
+/* Diagrams share the site's theme. No animation is required to read them. */
+.interactive-diagram {
+  --signal:var(--accent);--axis:var(--border,var(--line));--foreground:var(--text,var(--ink));
+  --paper-diagram:var(--bg-alt,var(--bg));--faint:color-mix(in srgb,var(--muted) 55%,transparent);
+  color:var(--foreground);background-color:var(--paper-diagram);
+  background-image:linear-gradient(to right,var(--axis) 1px,transparent 1px),linear-gradient(to bottom,var(--axis) 1px,transparent 1px);
+  background-size:32px 32px;
+  position:relative;display:grid;align-content:center;min-width:0;width:100%;isolation:isolate;
+  border:1px solid var(--axis);border-radius:18px;overflow:hidden;
+}
+.interactive-diagram::before {content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--paper-diagram),transparent 30%,transparent 57%,var(--paper-diagram) 87%);z-index:-1}
+.interactive-diagram [hidden],html[lang=fr] .interactive-diagram :is(.if-en,[lang=en]),html[lang=en] .interactive-diagram :is(.if-fr,[lang=fr]){display:none!important}
+.diagram-head,.line-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.diagram-head {color:var(--muted);font:600 .76rem/1.35 var(--font);padding:19px 22px 4px;letter-spacing:.03em}
+.diagram-head span+span,.route-label,.ladder-indicator {font-variant-numeric:tabular-nums}
+.interactive-diagram>svg {width:100%;height:auto;max-height:325px;display:block;margin:auto;overflow:visible}
+.circuit-labels,.grid-node text {font:600 19px var(--font);text-anchor:middle;fill:var(--muted)}
+.grid-node text {font-size:17px;fill:var(--foreground)}
+.grid-node circle,.grid-xfmr circle {fill:var(--paper-diagram);stroke:var(--faint);stroke-width:2}
+.grid-xfmr circle {fill:none;stroke-width:2.5}
+.grid-leg path {stroke:var(--faint);stroke-width:2.6;fill:none;stroke-linejoin:round}
+.grid-leg .charge {display:none}
+.grid-study[data-active=ups] .is-ups,.grid-study[data-active=motor] .is-motor,.grid-study[data-active=office] .is-office {
+  & path.cable {stroke:var(--signal);opacity:.69;stroke-width:3}
+  & path.charge {display:block;stroke:var(--signal);stroke-width:4.7;stroke-linecap:round;stroke-dasharray:9 37;animation:power-flow 1.65s linear infinite}
+  & circle {stroke:var(--signal);stroke-width:2.65}
+  & text {fill:var(--signal)}
+}
+.grid-study[data-active=ups] [data-bus="12"],.grid-study[data-active=motor] [data-bus="8"],.grid-study[data-active=office] [data-bus="13"] {
+  & circle {fill:var(--signal)} & text {fill:var(--btn-ink,var(--button-ink))}
+}
+@keyframes power-flow {to{stroke-dashoffset:-46}}
+.line-tools {padding:8px 20px 0}
+.route-switch {display:flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;background:var(--surface);border:1px solid var(--axis)}
+.route-switch button {font:600 .84rem/1.3 var(--font);padding:7px 13px;min-height:37px;color:var(--muted);border:0;border-radius:8px;background:transparent;cursor:pointer}
+.route-switch button:hover {color:var(--signal)}
+.route-switch button[aria-pressed=true],.ladder-study[data-running=true] [data-run=true],.ladder-study[data-running=false] [data-run=false] {color:var(--btn-ink,var(--button-ink));background:var(--signal)}
+.route-label,.ladder-indicator {color:var(--muted);font-size:.83rem;font-weight:600}
+.route-label b,.ladder-study[data-running=true] .ladder-indicator {color:var(--signal)}
+.interactive-diagram .route-note {padding:13px 22px 19px;min-height:5.7rem;color:var(--muted);font-size:.88rem;line-height:1.55}
+.interactive-diagram .route-note p {margin:0}
+.ladder-study svg path {stroke:var(--muted);stroke-width:4;stroke-linejoin:round;fill:none;stroke-linecap:round}
+.ladder-study .feed path,.ladder-study[data-running=true] .ladder-contact path {stroke:var(--signal)}
+.ladder-study .output-lamp {fill:var(--faint)}
+.ladder-study[data-running=true] .output-lamp {fill:var(--signal);filter:drop-shadow(0 0 9px var(--signal))}
+.ladder-study .circuit-labels {font-size:22px}
+.ladder-study[data-running=true] .ladder-contact {animation:energise .48s ease both}
+@keyframes energise {from{opacity:.42;stroke-dasharray:0 450}to{opacity:1;stroke-dasharray:450 0}}
+@media(max-width:600px){
+  .diagram-head{padding:15px 13px 5px;font-size:.73rem}
+  .line-tools{padding:9px 12px 0}
+  .interactive-diagram .route-note{padding:12px 14px 15px;min-height:5.65rem;font-size:.83rem}
+  .route-switch button{font-size:.82rem;padding:6px 11px;min-height:39px}
+  .route-label{font-size:.78rem}
+  .grid-node text{font-size:19px}
+  .grid-svg .circuit-labels{font-size:21px}
+}
+@media(max-width:405px){
+  .grid-study .route-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .grid-study .route-switch{width:100%;flex-wrap:nowrap}
+  .grid-study .route-switch button{flex:1}
+}
+html[data-motion=off] .interactive-diagram *, .interactive-diagram.out-of-view * {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.interactive-diagram * {animation:none!important;transition:none!important}}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Commande marche-arrêt sous Siemens STEP 7 — Lagha Khalil</title>
+  <meta name="description" content="J’ai programmé en Ladder le cycle de démarrage et d’arrêt d’une machine et réalisé une interface de supervision pour la simulation.">
+  <link rel="canonical" href="https://khalilellahlagha.github.io/projects/step7-automation.html">
+  <meta property="og:type" content="article"><meta property="og:url" content="https://khalilellahlagha.github.io/projects/step7-automation.html">
+  <meta property="og:title" content="Commande marche-arrêt sous Siemens STEP 7 — Lagha Khalil">
+  <meta property="og:description" content="J’ai programmé en Ladder le cycle de démarrage et d’arrêt d’une machine et réalisé une interface de supervision pour la simulation.">
+  <meta property="og:image" content="https://khalilellahlagha.github.io/assets/og.png?v=b1c8dd95b941">
+  <meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#090e1c">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/type.css?v=10dd41926bba">
+  <link rel="stylesheet" href="../css/diagrams.css?v=f89ddac8919e">
+  <script defer src="../js/diagrams.js?v=0146ac36f216"></script>
+  <link rel="stylesheet" href="../css/project-views.css?v=9ebfe6e97434"><script defer src="../js/project-views.js?v=2428cd0abaf2"></script>
+  <link rel="stylesheet" href="project.css?v=982f46cdecb6"><script src="project.js?v=b581f3b0aa63" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="../index.html#projets"><span class="mark" aria-hidden="true">KL</span><span><span lang="fr">Lagha Khalil</span><span lang="en">Khalil Lagha</span></span></a>
+    <span class="topbar-title"><span lang="fr">Carnet de projet</span><span lang="en">Project story</span></span>
+    <div class="top-actions"><button type="button" class="icon-btn motion-button" data-motion-button aria-label="Suspendre les animations" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause-bars" d="M8 5V19M16 5V19"/><path class="play-icon" d="M7 4L20 12L7 20Z"/></svg></button><button class="icon-btn lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="icon-btn theme-toggle" type="button" aria-label="Passer au thème clair" aria-pressed="true">◐</button></div>
+  </div></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title"><div class="container">
+      <div class="hero-grid"><div>
+        <p class="eyebrow"><span lang="fr">Automatisme · Simulation</span><span lang="en">Industrial automation · Simulation</span></p>
+        <h1 id="page-title"><span lang="fr">Commande marche-arrêt sous Siemens STEP 7</span><span lang="en">Start and stop control in Siemens STEP 7</span></h1>
+        <p class="lede"><span lang="fr">J’ai programmé en Ladder le cycle de démarrage et d’arrêt d’une machine et réalisé une interface de supervision pour la simulation.</span><span lang="en">I wrote the ladder logic for a machine start and stop cycle and built a monitoring interface for the simulation.</span></p>
+        <div class="hero-actions"><a class="button primary" href="#problem"><span lang="fr">Découvrir le projet ↓</span><span lang="en">Explore the project ↓</span></a></div>
+        <div class="hero-index"><span><span lang="fr">Siemens STEP 7 · Ladder · IHM</span><span lang="en">Siemens STEP 7 · Ladder · HMI</span></span></div>
+      </div><div class="interactive-diagram ladder-study" data-running="false">
+    <div class="diagram-head"><span><span lang="fr">Marche et arrêt</span><span lang="en">Start and stop</span></span><span>STEP 7</span></div>
+    <svg viewBox="0 0 600 285" role="img" aria-label="Auto-maintien d’une sortie en langage Ladder" data-label-fr="Auto-maintien d’une sortie en langage Ladder" data-label-en="Ladder diagram of an output holding circuit">
+      <g class="rails"><path d="M37 34V252 M563 34V252"/></g>
+      <g class="feed"><path d="M37 101H121 M145 101H201V215H285 M201 101H285 M121 82V120 M145 82V120 M114 123L152 79"/></g>
+      <g class="ladder-contact"><path d="M285 81V121 M309 81V121 M309 101H397 M285 195V235 M309 195V235 M309 215H397V101 M397 101H463 M519 101H563 M478 77Q451 101 478 125 M504 77Q531 101 504 125"/></g>
+      <circle class="output-lamp" cx="491" cy="101" r="11"/>
+      <g class="circuit-labels"><g transform="translate(133 58)"><text class="if-fr">Arrêt</text><text class="if-en">Stop</text></g><g transform="translate(297 58)"><text class="if-fr">Marche</text><text class="if-en">Start</text></g><g transform="translate(297 175)"><text class="if-fr">Maintien</text><text class="if-en">Hold</text></g><g transform="translate(491 58)"><text class="if-fr">Sortie</text><text class="if-en">Output</text></g></g>
+    </svg>
+    <div class="line-tools" hidden>
+      <div class="route-switch" role="group" aria-label="Simulation du cycle" data-label-fr="Simulation du cycle" data-label-en="Simulate the cycle">
+        <button type="button" data-run="true"><span lang="fr">Marche</span><span lang="en">Start</span></button>
+        <button type="button" data-run="false"><span lang="fr">Arrêt</span><span lang="en">Stop</span></button>
+      </div>
+      <span class="ladder-indicator" role="status"><span data-state="false"><span lang="fr">À l’arrêt</span><span lang="en">Stopped</span></span><span data-state="true" hidden><span lang="fr">En marche</span><span lang="en">Running</span></span></span>
+    </div>
+    <div class="route-note"><p><span lang="fr">Démonstration simplifiée du maintien de la sortie après une impulsion de marche.</span><span lang="en">A simplified demonstration of how the output stays on after a start pulse.</span></p></div>
+    </div></div>
+    </div></section>
+    <section class="metric-band" aria-label="Repères du projet" data-label-fr="Repères du projet" data-label-en="Project highlights"><div class="container metrics"><div class="metric"><strong>API</strong><span><span lang="fr">automate programmable</span><span lang="en">programmable controller</span></span></div><div class="metric"><strong>Ladder</strong><span><span lang="fr">logique de commande</span><span lang="en">control logic</span></span></div><div class="metric"><strong>IHM</strong><span><span lang="fr">interface de supervision</span><span lang="en">operator interface</span></span></div></div></section>
+    <div class="container story-shell">
+      <nav class="chapter-nav" aria-label="Chapitres" data-label-fr="Chapitres" data-label-en="Chapters"><p><span lang="fr">Dans ce projet</span><span lang="en">In this project</span></p><ol><li><a href="#problem" aria-label="Passer de la commande à l’état" data-label-fr="Passer de la commande à l’état" data-label-en="From a command to a state"><span class="chapter-label-full"><span lang="fr">Passer de la commande à l’état</span><span lang="en">From a command to a state</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Contexte</span><span lang="en">Problem</span></span></a></li><li><a href="#method" aria-label="Lire le réseau Ladder" data-label-fr="Lire le réseau Ladder" data-label-en="Reading the ladder diagram"><span class="chapter-label-full"><span lang="fr">Lire le réseau Ladder</span><span lang="en">Reading the ladder diagram</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Méthode</span><span lang="en">Method</span></span></a></li><li><a href="#evidence" aria-label="Essayer le cycle" data-label-fr="Essayer le cycle" data-label-en="Trying the cycle"><span class="chapter-label-full"><span lang="fr">Essayer le cycle</span><span lang="en">Trying the cycle</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Résultats</span><span lang="en">Results</span></span></a></li><li><a href="#takeaway" aria-label="Rôle de l’interface" data-label-fr="Rôle de l’interface" data-label-en="The role of the interface"><span class="chapter-label-full"><span lang="fr">Rôle de l’interface</span><span lang="en">The role of the interface</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Bilan</span><span lang="en">Takeaways</span></span></a></li></ol></nav>
+      <div class="story"><section class="chapter" id="problem" aria-labelledby="h-problem"><div class="chapter-head"><span class="chapter-no">01 / 04</span></div><h2 id="h-problem"><span lang="fr">Passer de la commande à l’état</span><span lang="en">From a command to a state</span></h2><p class="intro"><span lang="fr">Une impulsion de marche doit pouvoir démarrer un cycle. Le relâchement du bouton laisse la machine en marche jusqu’à une demande d’arrêt.</span><span lang="en">A momentary start command initiates the cycle. Releasing the button leaves the machine running until a stop command arrives.</span></p><div class="prose"></div></section><section class="chapter" id="method" aria-labelledby="h-method"><div class="chapter-head"><span class="chapter-no">02 / 04</span></div><h2 id="h-method"><span lang="fr">Lire le réseau Ladder</span><span lang="en">Reading the ladder diagram</span></h2><p class="intro"><span lang="fr">Le schéma interactif illustre le principe de l’auto-maintien. Une fois la sortie activée, son contact maintient la continuité de la branche.</span><span lang="en">The interactive diagram illustrates a holding circuit. Once the output turns on, its contact maintains continuity through the parallel branch.</span></p><div class="prose"></div></section><section class="chapter" id="evidence" aria-labelledby="h-evidence"><div class="chapter-head"><span class="chapter-no">03 / 04</span></div><h2 id="h-evidence"><span lang="fr">Essayer le cycle</span><span lang="en">Trying the cycle</span></h2><p class="intro"><span lang="fr">Appuyez sur Marche et observez le voyant de sortie. Appuyez sur Arrêt pour interrompre le maintien. Une nouvelle impulsion de marche relance le cycle.</span><span lang="en">Press Start and watch the output indicator. Stop breaks the holding circuit. Another start pulse begins a new cycle.</span></p><div class="prose"></div></section><section class="chapter" id="takeaway" aria-labelledby="h-takeaway"><div class="chapter-head"><span class="chapter-no">04 / 04</span></div><h2 id="h-takeaway"><span lang="fr">Rôle de l’interface</span><span lang="en">The role of the interface</span></h2><p class="intro"><span lang="fr">L’interface rend l’état de la sortie visible pendant la simulation. La démonstration de cette page reprend le principe du cycle sous une forme simplifiée.</span><span lang="en">The interface shows the output state during simulation. The demonstration on this page is a simplified illustration of the cycle.</span></p><div class="prose"></div></section></div>
+    </div>
+    <section class="next"><div class="container next-inner"><div><p class="next-kicker"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></p><h2><span lang="fr">Réseau industriel et alimentation sans interruption</span><span lang="en">Industrial power network and UPS</span></h2></div><a class="button primary" href="industrial-network-ups.html"><span lang="fr">Continuer →</span><span lang="en">Continue →</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span><span lang="fr">Lagha Khalil · Portfolio CSEE</span><span lang="en">Khalil Lagha · CSEE portfolio</span></span><a href="../index.html#projets"><span lang="fr">Tous les projets ↑</span><span lang="en">All projects ↑</span></a></div></footer>
+</body></html>

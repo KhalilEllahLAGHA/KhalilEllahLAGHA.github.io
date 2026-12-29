@@ -1,11 +1,13 @@
 # Project case studies
 
-Seven standalone project pages extend the existing portfolio. Each page contains
+Nine standalone project pages extend the existing portfolio. Each page contains
 French and English content, a visual introduction, four reading chapters,
 documented results, source links, and navigation to the next project.
 
 ## Pages
 
+- [Industrial network and data-centre UPS](industrial-network-ups.html)
+- [Siemens STEP 7 and operator interface](step7-automation.html)
 - [PEMFC internship at GIPSA-lab](pemfc-internship.html)
 - [Power-grid analysis](power-grid-analysis.html)
 - [Field-oriented control](foc-induction-motor.html)
@@ -17,6 +19,8 @@ documented results, source links, and navigation to the next project.
 ## Editing and rebuilding
 
 `build_project_pages.py` holds the bilingual case studies and report links.
+`interactive_projects.py` supplies the network and PLC studies, including the diagrams.
+`../js/diagrams.js` handles the path and start/stop controls.
 `project_views.py` defines the technical figures, view selectors and captions
 used in both the homepage gallery and the project introductions. To rebuild, run:
 
@@ -25,7 +29,7 @@ python projects/build_project_pages.py
 ```
 
 Run the command from the portfolio root. The builder uses Python's standard
-library and writes the seven HTML files into this directory. It also refreshes
+library and writes the nine HTML files into this directory. It also refreshes
 the marked figure blocks in the homepage. Shared viewer styles and behaviour
 are in `../css/project-views.css` and `../js/project-views.js`.
 
@@ -62,8 +66,8 @@ and laboratory work are presented as collaborative projects.
 
 The PEMFC internship page uses the internship report and experiment checks. It
 distinguishes empirical fitting and a same-experiment chronological test from
-independent dynamic validation. The boost-converter PI controller is presented
-as a proposed next step. Its report downloads as
+independent dynamic validation. The PI current controller for the boost converter was implemented
+in simulation. Closed-loop testing on the bench was unfinished. Its report downloads as
 `Khalil_Lagha_PEMFC_Internship_Report.pdf`.
 
 ## Checks completed on 30 September 2026
