@@ -9,133 +9,82 @@ from project_views import refresh_homepage, render_views
 
 PAGES = [
     {'slug': 'pemfc-internship',
-     'title': ('Stage PEMFC au GIPSA-lab', 'PEMFC internship at GIPSA-lab'),
+     'title': ('Modélisation et commande d’une pile PEMFC', 'PEM fuel cell modelling and control'),
      'eyebrow': ('Stage / Pile à combustible', 'Internship / Fuel cell'),
-     'summary': ('Relier une pile à combustible aux mesures disponibles : j’ai travaillé sur son modèle et sur les '
-                 'vérifications nécessaires pour distinguer ce qu’il explique de ce qui reste à confirmer.',
-                 'Connect a fuel cell to the measurements available: I worked on its model and the checks needed to '
-                 'distinguish what it explains from what remains uncertain.'),
-     'scope': ('Stage de recherche · Avril–juillet 2026 · MATLAB / Python',
-               'Research internship · April–July 2026 · MATLAB / Python'),
-     'metrics': [('10', 'cellules sur le banc', 'cells on the test bench'),
-                 ('7', 'cellules retenues pour l’ajustement', 'cells used for fitting'),
-                 ('116', 'échantillons réservés au test chronologique', 'samples reserved for the chronological test')],
+     'summary': ('Au GIPSA-lab, j’ai confronté un modèle de pile aux tensions mesurées sur les cellules. J’ai '
+                 'ensuite implémenté en simulation une commande PI du courant de pile par convertisseur boost.',
+                 'At GIPSA-lab, I compared a fuel cell model with measured cell voltages. I then implemented PI '
+                 'control of the stack current through a boost converter in simulation.'),
+     'scope': ('Stage de recherche · Avril–juillet 2026 · MATLAB / Simulink',
+               'Research internship · April–July 2026 · MATLAB / Simulink'),
+     'metrics': [('10', 'cellules de la pile PEMFC', 'cells in the PEM stack'),
+                 ('MATLAB', 'modélisation de la pile', 'fuel cell modelling'),
+                 ('PI', 'commande du courant en simulation', 'simulated current control')],
      'hero_image': ('pemfc-bench.png',
                     'Banc expérimental de la pile à combustible PEMFC',
                     'PEM fuel-cell experimental test bench',
                     'Le banc utilisé pendant le stage au GIPSA-lab.',
                     'The test bench used during the GIPSA-lab internship.'),
      'chapters': [{'id': 'problem',
-                   'title': ('Le problème : construire un modèle avec des mesures incomplètes',
-                             'The problem: model a system with incomplete measurements'),
-                   'intro': ('Une pile PEMFC associe phénomènes électriques, circulation des gaz et gestion de l’eau. Le '
-                             'travail consistait à relier ces phénomènes aux mesures disponibles sur un petit stack '
-                             'pédagogique.',
-                             'A PEM fuel cell combines electrical behaviour, gas flow and water management. The work was '
-                             'to connect these processes to the measurements available on a small educational stack.'),
-                   'paragraphs': [('J’ai réalisé ce stage dans l’équipe Infinity du GIPSA-lab, à l’Université Grenoble '
-                                   'Alpes, sous la supervision d’Emmanuel Witrant. Le banc comporte dix cellules dont '
-                                   'les tensions sont suivies séparément. Les cellules 3 à 9 ont été retenues pour '
-                                   'l’étude du fonctionnement actif.',
-                                   'I completed this internship in the Infinity team at GIPSA-lab, Université Grenoble '
-                                   'Alpes, under Emmanuel Witrant’s supervision. The bench has ten cells with individual '
-                                   'voltage measurements. Cells 3 to 9 were selected for the active-operation study.'),
-                                  ('Le banc ne disposait pas de mesures de température ni de pression d’oxygène. Ces '
-                                   'grandeurs devaient donc être supposées dans le modèle, ce qui limite '
-                                   'l’identification des paramètres internes et les possibilités de commande fondées sur '
-                                   'ces états.',
-                                   'The bench did not provide temperature or oxygen-pressure measurements. These '
-                                   'quantities therefore had to be assumed in the model, limiting identification of '
-                                   'internal parameters and control based on those states.')],
+                   'title': ('Quelles grandeurs peut-on mesurer sur la pile\xa0?',
+                             'What can we measure on the stack?'),
+                   'intro': ('À courant donné, les cellules d’une même pile ne délivrent pas toutes la même tension. '
+                             'J’ai utilisé les mesures de tension de chaque cellule pour comparer leur comportement.',
+                             'At the same stack current, individual cells can produce different voltages. I used the '
+                             'voltage measurements for each cell to compare their behaviour.'),
+                   'paragraphs': [('Le banc du GIPSA-lab donne accès aux tensions des cellules. La température et la '
+                                   'pression partielle d’oxygène ne sont pas mesurées. Pour le modèle, j’ai dû fixer '
+                                   'des hypothèses sur ces grandeurs.',
+                                   'The GIPSA-lab test bench records cell voltages. Temperature and oxygen partial '
+                                   'pressure were unavailable, so I had to make assumptions about both quantities in '
+                                   'the model.')],
                    'points': []},
                   {'id': 'method',
-                   'title': ('Ajuster le modèle et vérifier ses limites', 'Fit the model and check its limits'),
-                   'intro': ('Un modèle empirique de tension par cellule a été ajusté aux mesures, puis complété par une '
-                             'étude analytique des dynamiques de pression et d’eau.',
-                             'An empirical per-cell voltage model was fitted to measurements, alongside an analytical '
-                             'study of pressure and water dynamics.'),
-                   'paragraphs': [('L’ajustement initial utilise une température fixe de 343,15 K, une pression '
-                                   'partielle d’oxygène de 0,21 atm et une hydratation de membrane de 14. Certains '
-                                   'coefficients n’étant pas identifiables séparément, leur ajustement ne suffit pas à '
-                                   'leur donner une interprétation physique unique.',
-                                   'The initial fit uses a fixed temperature of 343.15 K, an oxygen partial pressure of '
-                                   '0.21 atm and membrane hydration of 14. Some coefficients cannot be identified '
-                                   'separately, so fitting them does not establish a unique physical interpretation.'),
-                                  ('L’analyse structurelle montre que le débit d’hydrogène seul ne permet pas de '
-                                   'commander tous les états du modèle étudié. La tension seule ne permet pas non plus '
-                                   'de tous les observer. Ces résultats et les capteurs manquants motivent l’étude d’une '
-                                   'commande à partir des grandeurs électriques accessibles.',
-                                   'The structural analysis shows that hydrogen flow alone cannot control all states of '
-                                   'the model studied. Voltage alone cannot observe them all either. These results and '
-                                   'the missing sensors motivate control using the electrical quantities that can be '
-                                   'measured.')],
+                   'title': ('Construire un modèle à partir des mesures', 'Building a model from measurements'),
+                   'intro': ('Sous MATLAB/Simulink, j’ai modélisé une pile PEMFC de dix cellules. Pour comparer le '
+                             'modèle aux mesures, j’ai séparé les données dans l’ordre où elles ont été '
+                             'enregistrées.',
+                             'I modelled a ten-cell PEM fuel cell stack in MATLAB and Simulink. To assess the model, '
+                             'I split the measurements in the order in which they were recorded.'),
+                   'paragraphs': [],
                    'points': [],
-                   'flow': [('Partir du banc',
-                             'Start with the bench',
-                             'Les tensions des cellules et les conditions disponibles définissent les données de départ.',
-                             'Cell voltages and available operating conditions define the starting data.'),
-                            ('Ajuster le modèle',
-                             'Fit the model',
-                             'Un modèle de tension est ajusté sur une première portion de l’expérience.',
-                             'A voltage model is fitted on an initial portion of the experiment.'),
-                            ('Tester la suite',
-                             'Test the next segment',
-                             'Une portion chronologique tenue à l’écart permet un contrôle dans la même expérience.',
-                             'A held-back chronological segment provides a check within the same experiment.'),
-                            ('Identifier les limites',
-                             'Identify limits',
-                             'Les capteurs manquants et le courant reconstruit bornent les conclusions et les pistes de '
-                             'commande.',
-                             'Missing sensors and reconstructed current limit conclusions and control proposals.')]},
+                   'flow': [('Sélectionner',
+                             'Select',
+                             'Repérer la fenêtre de fonctionnement actif de la pile.',
+                             'Identify the interval in which the stack was delivering current.'),
+                            ('Ajuster',
+                             'Fit',
+                             'Estimer les paramètres du modèle à partir du début de cette fenêtre.',
+                             'Estimate model parameters from the start of that interval.'),
+                            ('Comparer',
+                             'Compare',
+                             'Conserver les mesures suivantes pour examiner les tensions calculées.',
+                             'Use subsequent measurements to check predicted cell voltages.')]},
                   {'id': 'evidence',
-                   'title': ('Distinguer ajustement et prédiction', 'Separate fitting from prediction'),
-                   'intro': ('Sur les cellules 3 à 9, l’erreur quadratique moyenne de l’ajustement initial est comprise '
-                             'entre 2,0 et 11,3 mV. Un test chronologique complète ce résultat sur une partie des '
-                             'mesures tenue à l’écart de l’ajustement.',
-                             'For cells 3 to 9, the initial fit has a root mean square error between 2.0 and 11.3 mV. A '
-                             'chronological test adds a check on measurements held back from fitting.'),
-                   'paragraphs': [('Un modèle empirique à deux coefficients a été ajusté sur les 269 premiers '
-                                   'échantillons de la fenêtre étudiée, puis évalué sur les 116 suivants. L’erreur de '
-                                   'test est comprise entre 1,8 et 10,2 mV pour les sept cellules actives.',
-                                   'A two-coefficient empirical model was fitted to the first 269 samples of the '
-                                   'selected window, then evaluated on the following 116. Test error ranges from 1.8 to '
-                                   '10.2 mV across the seven active cells.'),
-                                  ('Ce test reste issu de la même expérience. Le courant est reconstruit à partir de la '
-                                   'tension du stack et d’une résistance supposée de 25 Ω : il ne constitue donc pas une '
-                                   'validation dynamique indépendante. Les essais d’un autre cycle en juillet permettent '
-                                   'une comparaison dans d’autres conditions, sans établir à eux seuls la cause d’une '
-                                   'dégradation.',
-                                   'This test still comes from the same experiment. Current is reconstructed from stack '
-                                   'voltage and an assumed 25 Ω resistance, so it does not constitute independent '
-                                   'dynamic validation. A different operating cycle in July provides a comparison under '
-                                   'other conditions, without establishing the cause of degradation on its own.')],
-                   'points': [],
-                   'image': ('pemfc-holdout.png',
-                             'Résultats du test chronologique sur les tensions des cellules actives',
-                             'Chronological test results for active-cell voltages',
-                             'Ajustement puis test sur les échantillons suivants de la même expérience.',
-                             'Fitting followed by testing on subsequent samples from the same experiment.')},
+                   'title': ('Ce que la comparaison permet de conclure', 'What the comparison shows'),
+                   'intro': ('J’ai comparé les tensions calculées aux tensions mesurées sur la partie de l’essai '
+                             'gardée pour le test.',
+                             'I compared the predicted cell voltages with measurements from the part of the run '
+                             'reserved for testing.'),
+                   'paragraphs': [('Cette comparaison porte sur la suite du même essai. Pour évaluer le modèle dans '
+                                   'd’autres conditions de fonctionnement, il faudrait réaliser une nouvelle '
+                                   'campagne de mesures.',
+                                   'The comparison covers a later interval in the same experiment. Assessing the '
+                                   'model under different operating conditions would require a separate set of '
+                                   'measurements.')],
+                   'points': []},
                   {'id': 'takeaway',
-                   'title': ('Une piste de commande à poursuivre', 'A control approach to develop'),
-                   'intro': ('La suite proposée repose sur un convertisseur boost et une régulation PI du courant du '
-                             'stack, afin d’agir sur un signal électrique accessible sans dépendre de tous les états '
-                             'internes de la pile.',
-                             'The proposed next step uses a boost converter and PI control of stack current, acting on '
-                             'an accessible electrical signal without relying on every internal fuel-cell state.'),
-                   'paragraphs': [('Cette architecture reste une proposition : les gains et la boucle fermée n’ont pas '
-                                   'été validés sur le banc. La calibration du courant et des mesures supplémentaires de '
-                                   'température et de pression d’oxygène seraient nécessaires pour poursuivre les essais '
-                                   'et améliorer le modèle.',
-                                   'This architecture remains a proposal: controller gains and closed-loop behaviour '
-                                   'have not been validated on the bench. Current calibration and additional temperature '
-                                   'and oxygen-pressure measurements would be needed to continue testing and improve the '
-                                   'model.'),
-                                  ('Le rapport rassemble le modèle, les expériences et leurs limites. Le dépôt contient '
-                                   'les programmes d’acquisition et de traitement, les données et les calculs utilisés '
-                                   'pour vérifier les résultats présentés.',
-                                   'The report brings together the model, experiments and their limits. The repository '
-                                   'contains acquisition and processing programs, data and calculations used to check '
-                                   'the reported results.')],
+                   'title': ('Régler le courant de pile en simulation', 'Controlling stack current in simulation'),
+                   'intro': ('J’ai implémenté en simulation une commande PI du courant de pile par convertisseur '
+                             'boost. Le régulateur ajuste le rapport cyclique à partir de l’écart entre le courant '
+                             'de consigne et le courant simulé.',
+                             'I implemented a PI current controller in simulation with a boost converter. The '
+                             'controller adjusts the duty cycle in response to the difference between the reference '
+                             'current and the simulated stack current.'),
+                   'paragraphs': [('L’implémentation sur le banc est restée inachevée à la fin du stage. Les essais '
+                                   'en boucle fermée restent à réaliser.',
+                                   'The bench implementation was incomplete at the end of the internship. '
+                                   'Closed-loop testing on the hardware remains to be done.')],
                    'points': []}],
      'reports': ('../reports/Khalil_Lagha_PEMFC_Internship_Report.pdf',
                  '../reports/Khalil_Lagha_PEMFC_Internship_Report.pdf'),

@@ -42,8 +42,8 @@ VIEWS = {
         View("rectifier-scope.webp", ("Oscilloscope", "Oscilloscope"), ("Tension redressée du pont complet, relevée à l’oscilloscope pendant le TP.", "Full-bridge rectified voltage recorded on the oscilloscope during the lab."), "navy"),
     ],
     "pemfc-internship": [
-        View("pemfc-identification-fr.svg", ("Méthode", "Workflow"), ("Cellules 3 à 9. Ajustement sur 269 échantillons, puis test sur les 116 suivants du même essai.", "Cells 3–9. The model was fitted to 269 samples and tested on the next 116 from the same run."), "navy"),
-        View("pemfc-holdout.png", ("Résultats", "Results"), ("Comparaison des tensions mesurées et prédites sur la fenêtre de test chronologique.", "Measured and predicted voltages over the chronological test window.")),
+        View("pemfc-current-fr.svg", ("Commande", "Control"), ("Commande PI du courant de la pile par convertisseur boost, en simulation.", "Simulated PI control of fuel cell stack current through a boost converter."), "navy"),
+        View("pemfc-bench.png", ("Banc", "Bench"), ("Banc de mesure des tensions des cellules au GIPSA-lab.", "The GIPSA-lab test bench used to measure cell voltages.")),
     ],
 }
 
@@ -56,7 +56,7 @@ def render_views(slug, location, original=None):
     """Primary images work without JavaScript. Alternate views load on demand."""
     views = list(VIEWS[slug])
     prefix = "../assets/projects/" if location == "story" else "assets/projects/"
-    if location == "story":
+    if location == "story" and slug != "pemfc-internship":
         file, _, _, caption_fr, caption_en = original
         names = {
             "foc-induction-motor": ("Schéma détaillé", "Full diagram"),
