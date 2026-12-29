@@ -60,5 +60,44 @@
   .grid-study .route-switch{width:100%;flex-wrap:nowrap}
   .grid-study .route-switch button{flex:1}
 }
+/* Simplified descent energy paths. Only one braking circuit is connected at a time. */
+.lift-structure,.brake-path,.brake-icon {
+  fill:none;stroke:var(--muted);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+}
+.lift-structure .gravity,.lift-structure .rotor,.lift-structure .machine {stroke:var(--signal)}
+.lift-structure .rotor {stroke-width:4}
+.lift-study .brake-join {fill:var(--signal)}
+.lift-study .regen,.lift-study .heat {opacity:.53}
+.lift-study .brake-path .flow {display:none}
+.lift-study[data-brake=recovery] .regen,.lift-study[data-brake=resistor] .heat,.lift-study .shared {
+  opacity:1;
+  &.brake-icon, &.brake-path {stroke:var(--signal)}
+  &.brake-path .line {opacity:.63}
+  &.brake-path .flow {display:block;stroke-width:5.5;stroke-dasharray:8 38;animation:power-flow 1.65s linear infinite}
+  & text {fill:var(--signal)}
+}
+.lift-study[data-brake=resistor] .heat-lines {animation:heat-pulse 2.6s ease infinite alternate}
+@keyframes heat-pulse {0%{opacity:.52} 100%{opacity:1}}
+.lift-study .line-tools {justify-content:center}
+.lift-study .route-switch {display:grid;grid-template-columns:1.15fr 1fr;width:min(100%,372px);min-width:0}
+.lift-study .route-switch button{min-width:0;padding:7px 5px}
+.lift-study .route-note {text-align:center;min-height:6.7rem}
+.lift-study .circuit-labels {font-size:21px}
+@media(min-width:931px){
+  .project-card.lift-feature {grid-template-columns:1.06fr .94fr}
+  .lift-feature .project-body {grid-column:2;grid-row:1;padding-right:15px}
+  .lift-feature .lift-study {grid-column:1;grid-row:1}
+}
+@media(max-width:600px){
+  .lift-study .circuit-labels {font-size:22px}
+  .lift-study .route-note {min-height:6rem}
+}
+@media(max-width:360px){.lift-study .route-switch button{font-size:.77rem;padding-inline:3px}}
+
+
 html[data-motion=off] .interactive-diagram *, .interactive-diagram.out-of-view * {animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.interactive-diagram * {animation:none!important;transition:none!important}}
+
+.unit-group {white-space:nowrap;display:inline-block}
+.lift-feature .project-summary strong span {font:inherit;letter-spacing:inherit;color:inherit}
+.lift-feature .project-body h3 {text-wrap:balance;max-width:24ch}

@@ -41,6 +41,13 @@
       diagram.querySelectorAll('[data-result]').forEach(n => n.hidden = n.dataset.result !== route);
       diagram.querySelector('.route-label b').textContent = buses[route];
     }));
+    const braking = diagram.querySelectorAll('button[data-braking]');
+    braking.forEach(button => button.addEventListener('click', () => {
+      const mode = button.dataset.braking;
+      diagram.dataset.brake = mode;
+      braking.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
+      diagram.querySelectorAll('[data-effect]').forEach(p => p.hidden = p.dataset.effect !== mode);
+    }));
     diagram.querySelectorAll('[data-run]').forEach(button => button.addEventListener('click', () => {
       const on = button.dataset.run;
       diagram.dataset.running = on;

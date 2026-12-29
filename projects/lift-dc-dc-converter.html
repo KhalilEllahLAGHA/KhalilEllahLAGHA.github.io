@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Convertisseur DC–DC pour ascenseur — Lagha Khalil</title>
+  <meta name="description" content="Quand la cabine descend, son moteur devient générateur. En équipe, je compare deux façons de freiner la cabine et j’étudie ce que chacune impose au convertisseur et à son refroidissement.">
+  <link rel="canonical" href="https://khalilellahlagha.github.io/projects/lift-dc-dc-converter.html">
+  <meta property="og:type" content="article"><meta property="og:url" content="https://khalilellahlagha.github.io/projects/lift-dc-dc-converter.html">
+  <meta property="og:title" content="Convertisseur DC–DC pour ascenseur — Lagha Khalil">
+  <meta property="og:description" content="Quand la cabine descend, son moteur devient générateur. En équipe, je compare deux façons de freiner la cabine et j’étudie ce que chacune impose au convertisseur et à son refroidissement.">
+  <meta property="og:image" content="https://khalilellahlagha.github.io/assets/og.png?v=5aa2e653d684">
+  <meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#090e1c">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/type.css?v=10dd41926bba">
+  <link rel="stylesheet" href="../css/diagrams.css?v=c2318c700402">
+  <script defer src="../js/diagrams.js?v=88e674994e0c"></script>
+  <link rel="stylesheet" href="../css/project-views.css?v=9ebfe6e97434"><script defer src="../js/project-views.js?v=2428cd0abaf2"></script>
+  <link rel="stylesheet" href="project.css?v=982f46cdecb6"><script src="project.js?v=b581f3b0aa63" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="../index.html#projets"><span class="mark" aria-hidden="true">KL</span><span><span lang="fr">Lagha Khalil</span><span lang="en">Khalil Lagha</span></span></a>
+    <span class="topbar-title"><span lang="fr">Carnet de projet</span><span lang="en">Project story</span></span>
+    <div class="top-actions"><button type="button" class="icon-btn motion-button" data-motion-button aria-label="Suspendre les animations" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause-bars" d="M8 5V19M16 5V19"/><path class="play-icon" d="M7 4L20 12L7 20Z"/></svg></button><button class="icon-btn lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="icon-btn theme-toggle" type="button" aria-label="Passer au thème clair" aria-pressed="true">◐</button></div>
+  </div></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title"><div class="container">
+      <div class="hero-grid"><div>
+        <p class="eyebrow"><span lang="fr">M2 CSEE · Projet collectif en cours</span><span lang="en">M2 CSEE · Team project in progress</span></p>
+        <h1 id="page-title"><span lang="fr">Convertisseur <span class="unit-group">DC–DC</span> pour ascenseur</span><span lang="en"><span class="unit-group">DC–DC</span> converter for a lift drive</span></h1>
+        <p class="lede"><span lang="fr">Quand la cabine descend, son moteur devient générateur. En équipe, je compare deux façons de freiner la cabine et j’étudie ce que chacune impose au convertisseur et à son refroidissement.</span><span lang="en">As the lift descends, its motor acts as a generator. My team is comparing two ways to brake the car. I study how each option affects the converter design and its cooling requirements.</span></p>
+        <div class="hero-actions"><a class="button primary" href="#problem"><span lang="fr">Découvrir le projet ↓</span><span lang="en">Explore the project ↓</span></a></div>
+        <div class="hero-index"><span><span lang="fr">Électronique de puissance · Thermique · CEM</span><span lang="en">Power electronics · Thermal design · EMI</span></span></div>
+      </div><div class="interactive-diagram lift-study" data-brake="recovery">
+    <div class="diagram-head"><span><span lang="fr">Énergie en descente</span><span lang="en">Energy on descent</span></span><span><span lang="fr">30 m · 30 s</span><span lang="en">30 m · 30 s</span></span></div>
+    <svg viewBox="0 0 640 329" role="img" aria-label="En descente, la machine renvoie de l’énergie à la source ou à la résistance de freinage." data-label-fr="En descente, la machine renvoie de l’énergie à la source ou à la résistance de freinage." data-label-en="The descending lift drives the motor as a generator. Energy returns to the supply or heats the braking resistor.">
+      <g class="lift-structure">
+        <path d="M37 273V41 M117 123V273 M77 132V88a27 27 0 1 1 54 0"/>
+        <circle cx="104" cy="88" r="20"/><circle cx="104" cy="88" r="6"/>
+        <path d="M104 88H196" stroke-dasharray="6 6"/>
+        <rect x="48" y="132" width="57" height="80" rx="4"/><path d="M55 202V147H98V202H55 M76.5 147V202"/>
+        <path class="gravity" d="M77 225V264 M67 254L77 265 87 254"/>
+        <circle class="machine" cx="230" cy="88" r="34"/>
+        <path class="shaft" d="M196 88H173"/>
+        <path class="rotor" d="M215 96V80L230 94L245 80V96"/>
+      </g>
+      <g class="brake-path shared"><path class="line" d="M264 88H302V164H335"/><path class="flow" d="M264 88H302V164H335"/></g>
+      <g class="brake-path regen"><path class="line" d="M335 164V76H383 M474 76H529"/><path class="flow" d="M335 164V76H383 M474 76H529"/></g>
+      <g class="brake-path heat"><path class="line" d="M335 164V240H422"/><path class="flow" d="M335 164V240H422"/></g>
+      <circle cx="335" cy="164" r="5" class="brake-join"/>
+      <g class="brake-icon regen">
+        <rect x="383" y="45" width="91" height="62" rx="7"/><path d="M388 101L468 50M399 62H424M399 70H424M437 85H461M437 93H461"/>
+        <rect x="529" y="45" width="73" height="62" rx="8"/><path d="M546 76H563M554.5 67.5V84.5M575 76H589"/>
+        <path class="arrow" d="M510 68L519 76 510 84"/>
+      </g>
+      <g class="brake-icon heat">
+        <rect x="422" y="222" width="83" height="36" rx="1"/><path d="M505 240H525"/>
+        <path d="M550 257q10-9 0-17t0-17M569 257q10-9 0-17t0-17M588 257q10-9 0-17t0-17" class="heat-lines"/>
+        <path class="arrow" d="M389 232L398 240 389 248"/>
+      </g>
+      <g class="circuit-labels">
+        <g transform="translate(77 301)"><text class="if-fr">Cabine</text><text class="if-en">Lift car</text></g>
+        <g transform="translate(219 153)"><text class="if-fr">Machine CC</text><text class="if-en">DC machine</text></g>
+        <g class="regen"><g transform="translate(428 139)"><text class="if-fr">DC–DC</text><text class="if-en">DC–DC</text></g><g transform="translate(562 139)"><text class="if-fr">Source</text><text class="if-en">Supply</text></g></g>
+        <g class="heat"><g transform="translate(461 296)"><text class="if-fr">Résistance</text><text class="if-en">Resistor</text></g><g transform="translate(573 296)"><text class="if-fr">Chaleur</text><text class="if-en">Heat</text></g></g>
+      </g>
+    </svg>
+    <div class="line-tools" hidden>
+      <div class="route-switch" role="group" aria-label="Mode de freinage" data-label-fr="Mode de freinage" data-label-en="Braking method">
+        <button type="button" data-braking="recovery" aria-pressed="true"><span lang="fr">Récupération</span><span lang="en">Regenerative</span></button>
+        <button type="button" data-braking="resistor" aria-pressed="false"><span lang="fr">Résistance</span><span lang="en">Resistive</span></button>
+      </div>
+    </div>
+    <div class="route-note" aria-live="polite" aria-atomic="true">
+      <p data-effect="recovery"><span lang="fr">La machine fonctionne en génératrice. Le convertisseur renvoie l’énergie vers une source réversible.</span><span lang="en">The motor acts as a generator. The converter returns energy to a supply that can absorb it.</span></p>
+      <p data-effect="resistor" hidden><span lang="fr">La source est isolée. La résistance de freinage dissipe l’énergie fournie par la machine sous forme de chaleur.</span><span lang="en">The supply is disconnected. The braking resistor dissipates the energy from the machine as heat.</span></p>
+    </div></div></div>
+    </div></section>
+    <section class="metric-band" aria-label="Repères du projet" data-label-fr="Repères du projet" data-label-en="Project highlights"><div class="container metrics"><div class="metric"><strong>1 000 kg</strong><span><span lang="fr">masse de la cabine modélisée</span><span lang="en">modelled car mass</span></span></div><div class="metric"><strong>30 m</strong><span><span lang="fr">course verticale</span><span lang="en">vertical travel</span></span></div><div class="metric"><strong>1 m/s</strong><span><span lang="fr">vitesse imposée en descente</span><span lang="en">specified descent speed</span></span></div></div></section>
+    <div class="container story-shell">
+      <nav class="chapter-nav" aria-label="Chapitres" data-label-fr="Chapitres" data-label-en="Chapters"><p><span lang="fr">Dans ce projet</span><span lang="en">In this project</span></p><ol><li><a href="#problem" aria-label="Que devient l’énergie de la descente ?" data-label-fr="Que devient l’énergie de la descente ?" data-label-en="Where does the energy go on descent?"><span class="chapter-label-full"><span lang="fr">Que devient l’énergie de la descente ?</span><span lang="en">Where does the energy go on descent?</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Contexte</span><span lang="en">Problem</span></span></a></li><li><a href="#method" aria-label="Deux circuits de freinage" data-label-fr="Deux circuits de freinage" data-label-en="Two braking circuits"><span class="chapter-label-full"><span lang="fr">Deux circuits de freinage</span><span lang="en">Two braking circuits</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Méthode</span><span lang="en">Method</span></span></a></li><li><a href="#evidence" aria-label="Des commutations à la température de jonction" data-label-fr="Des commutations à la température de jonction" data-label-en="From switching events to junction temperature"><span class="chapter-label-full"><span lang="fr">Des commutations à la température de jonction</span><span lang="en">From switching events to junction temperature</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Résultats</span><span lang="en">Results</span></span></a></li><li><a href="#takeaway" aria-label="Lire les perturbations conduites" data-label-fr="Lire les perturbations conduites" data-label-en="Interpreting conducted interference"><span class="chapter-label-full"><span lang="fr">Lire les perturbations conduites</span><span lang="en">Interpreting conducted interference</span></span><span class="chapter-label-short" aria-hidden="true"><span lang="fr">Bilan</span><span lang="en">Takeaways</span></span></a></li></ol></nav>
+      <div class="story"><section class="chapter" id="problem" aria-labelledby="h-problem"><div class="chapter-head"><span class="chapter-no">01 / 04</span></div><h2 id="h-problem"><span lang="fr">Que devient l’énergie de la descente ?</span><span lang="en">Where does the energy go on descent?</span></h2><p class="intro"><span lang="fr">Une cabine de 1 000 kg qui descend de 30 m libère 294,3 kJ d’énergie potentielle. À vitesse constante, la machine doit produire un couple de freinage tout au long de la descente.</span><span lang="en">A 1,000 kg lift car releases 294.3 kJ of potential energy as it descends 30 m. To maintain constant speed, the machine must apply braking torque throughout the descent.</span></p><div class="prose"><p><span lang="fr">Je pars du cycle imposé pour retrouver le couple, la vitesse et le courant de la machine. Le modèle néglige l’accélération et la décélération.</span><span lang="en">I use the specified lift cycle to calculate the motor torque, speed and current. This model neglects acceleration and deceleration.</span></p></div></section><section class="chapter" id="method" aria-labelledby="h-method"><div class="chapter-head"><span class="chapter-no">02 / 04</span></div><h2 id="h-method"><span lang="fr">Deux circuits de freinage</span><span lang="en">Two braking circuits</span></h2><p class="intro"><span lang="fr">Avec la récupération, le convertisseur renvoie une partie de l’énergie à une source réversible. L’alimentation doit donc pouvoir absorber du courant pendant la descente.</span><span lang="en">With regenerative braking, the converter returns some of the energy to a reversible supply. The supply must be able to accept current during descent.</span></p><div class="prose"><p><span lang="fr">Dans la variante rhéostatique, un convertisseur élévateur alimente le moteur à la montée. En descente, une résistance de freinage absorbe l’énergie. Elle exige son propre refroidissement et la vitesse dépend de la charge.</span><span lang="en">In the resistive design, a boost converter supplies the motor on ascent. A braking resistor absorbs energy during descent. It needs its own cooling, and the descent speed depends on the load.</span></p></div></section><section class="chapter" id="evidence" aria-labelledby="h-evidence"><div class="chapter-head"><span class="chapter-no">03 / 04</span></div><h2 id="h-evidence"><span lang="fr">Des commutations à la température de jonction</span><span lang="en">From switching events to junction temperature</span></h2><p class="intro"><span lang="fr">Je distingue les pertes par conduction des pertes de commutation du transistor et de la diode. Un modèle thermique relie ensuite la puce, le boîtier, le dissipateur et l’air ambiant pour suivre la température pendant le cycle.</span><span lang="en">I separate conduction and switching losses in the transistor and diode. A thermal model then connects the chip, package, heat sink and ambient air to track junction temperature over the lift cycle.</span></p><div class="prose"><p><span lang="fr">Dans les conditions de l’étude, les calculs conduisent à retenir 15,3 kHz pour le montage à récupération et 92,4 kHz pour le montage à résistance. Les composants et les trajets de courant diffèrent entre les deux circuits.</span><span lang="en">Under the study assumptions, the selected switching frequencies are 15.3 kHz for the regenerative design and 92.4 kHz for the resistive design. The two circuits use different components and current paths.</span></p></div></section><section class="chapter" id="takeaway" aria-labelledby="h-takeaway"><div class="chapter-head"><span class="chapter-no">04 / 04</span></div><h2 id="h-takeaway"><span lang="fr">Lire les perturbations conduites</span><span lang="en">Interpreting conducted interference</span></h2><p class="intro"><span lang="fr">Je compare les spectres en modes commun et différentiel au port continu du convertisseur. Quand la fréquence de découpage change, une harmonique peut entrer dans la bande observée et devenir la raie dominante.</span><span lang="en">I compare common-mode and differential-mode spectra at the DC port. Changing the switching frequency can move a harmonic into the observed band and make it the largest spectral peak.</span></p><div class="prose"><p><span lang="fr">Ces calculs servent à comparer les réglages. Le sujet ne fixe aucun seuil de conformité et l’alimentation amont n’est pas modélisée. La conformité électromagnétique côté réseau reste à vérifier.</span><span lang="en">The calculations help compare settings. The brief specifies no compliance threshold, and the upstream supply is outside the model. Grid-side electromagnetic compatibility remains unverified.</span></p></div></section></div>
+    </div>
+    <section class="next"><div class="container next-inner"><div><p class="next-kicker"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></p><h2><span lang="fr">Analyse de réseaux électriques</span><span lang="en">Power grid analysis</span></h2></div><a class="button primary" href="power-grid-analysis.html"><span lang="fr">Continuer →</span><span lang="en">Continue →</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span><span lang="fr">Lagha Khalil · Portfolio CSEE</span><span lang="en">Khalil Lagha · CSEE portfolio</span></span><a href="../index.html#projets"><span lang="fr">Tous les projets ↑</span><span lang="en">All projects ↑</span></a></div></footer>
+</body></html>

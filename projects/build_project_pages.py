@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from project_views import refresh_homepage, render_views
-from interactive_projects import GRID, PLC, single_line, ladder
+from interactive_projects import GRID, PLC, LIFT, single_line, ladder, lift_braking
 
 
 PAGES = [
@@ -1085,6 +1085,7 @@ PAGES = [GRID] + sorted(PAGES, key=lambda p: [
     "winding-flux-analysis", "dc-motor-cascade-control",
     "power-electronics-labs", "mlp-backpropagation"
 ].index(p["slug"])) + [PLC]
+PAGES.insert(3, LIFT)
 
 
 def clean(value):
@@ -1093,6 +1094,10 @@ def clean(value):
 
 def translated(pair):
     return f'<span lang="fr">{clean(pair[0])}</span><span lang="en">{clean(pair[1])}</span>'
+
+
+def translated_label(pair):
+    return translated(pair).replace("DC–DC", '<span class="unit-group">DC–DC</span>')
 
 
 def asset_version(filename):
@@ -1537,8 +1542,9 @@ def render(page, next_page):
     title_fr, title_en = page["title"]
     canonical = f"https://khalilellahlagha.github.io/projects/{slug}.html"
     if page.get("interactive"):
-        diagram = single_line() if page["interactive"] == "grid" else ladder()
-        hero_image = "https://khalilellahlagha.github.io/assets/og.png?v=b1c8dd95b941"
+        diagram = {"grid":single_line, "ladder":ladder, "lift":lift_braking}[page["interactive"]]()
+        preview = (Path(__file__).resolve().parents[1] / "assets/og.png").read_bytes()
+        hero_image = "https://khalilellahlagha.github.io/assets/og.png?v=" + sha256(preview).hexdigest()[:12]
     else:
         diagram = render_views(slug, "story", page["hero_image"])
         hero_image = f"https://khalilellahlagha.github.io/assets/projects/{page['hero_image'][0]}"
@@ -1606,7 +1612,7 @@ def render(page, next_page):
     <section class="hero" aria-labelledby="page-title"><div class="container">
       <div class="hero-grid"><div>
         <p class="eyebrow">{translated(page['eyebrow'])}</p>
-        <h1 id="page-title">{translated(page['title'])}</h1>
+        <h1 id="page-title">{translated_label(page['title'])}</h1>
         <p class="lede">{translated(page['summary'])}</p>
         <div class="hero-actions"><a class="button primary" href="#problem">{translated(('Découvrir le projet ↓','Explore the project ↓'))}</a>{report_action}</div>
         <div class="hero-index"><span>{translated(page['scope'])}</span></div>
@@ -1617,7 +1623,7 @@ def render(page, next_page):
       <nav class="chapter-nav" aria-label="Chapitres" data-label-fr="Chapitres" data-label-en="Chapters"><p>{translated(('Dans ce projet','In this project'))}</p><ol>{chapter_nav}</ol></nav>
       <div class="story">{chapters}</div>
     </div>
-    <section class="next"><div class="container next-inner"><div><p class="next-kicker">{translated(('Projet suivant','Next project'))}</p><h2>{translated(next_page['title'])}</h2></div><a class="button primary" href="{next_link}">{translated(('Continuer →','Continue →'))}</a></div></section>
+    <section class="next"><div class="container next-inner"><div><p class="next-kicker">{translated(('Projet suivant','Next project'))}</p><h2>{translated_label(next_page['title'])}</h2></div><a class="button primary" href="{next_link}">{translated(('Continuer →','Continue →'))}</a></div></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><span>{translated(('Lagha Khalil · Portfolio CSEE','Khalil Lagha · CSEE portfolio'))}</span><a href="../index.html#projets">{translated(('Tous les projets ↑','All projects ↑'))}</a></div></footer>
 </body></html>
@@ -1630,7 +1636,7 @@ if __name__ == "__main__":
     refresh_homepage(home)
     content = home.read_text(encoding="utf-8")
     import re
-    for slug, markup in (("grid", single_line()), ("ladder", ladder())):
+    for slug, markup in (("grid", single_line()), ("ladder", ladder()), ("lift", lift_braking())):
         content = re.sub(f"<!-- {slug} begin -->.*?<!-- {slug} end -->",
                          f"<!-- {slug} begin -->{markup}<!-- {slug} end -->", content, flags=re.S)
     content = re.sub(r'((?:css/(?:type|diagrams)\.css|js/diagrams\.js))\?v=[a-f0-9]+',

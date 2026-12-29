@@ -186,7 +186,7 @@
   if (window.PAGE_EN) { Object.assign(EN, window.PAGE_EN); }
 
   var CVP = Object.assign({
-    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=31b4c6bba666', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=2db1726566b3'
+    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=922246dc8a26', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=47d2ba1609ac'
   }, window.PAGE_CV || {});
 
   var EN_ARIA = { 'aria.nav': 'Main navigation', 'aria.menu': 'Menu', 'aria.chips': 'Areas of interest', 'aria.scroll': 'Scroll to About', 'aria.top': 'Back to top', 'aria.brand': 'Khalil Lagha — home', 'aria.profile': 'Profile at a glance', 'aria.filters': 'Filter projects' };

@@ -195,7 +195,7 @@ html:not(.js) :is(.header-actions,.footer-actions,.sd-chevron) {display:none}
 .project-card.featured .project-body p {font-size:1rem}
 .project-summary {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:0 0 15px}
 .project-summary strong {font-size:1.35rem;letter-spacing:-.045em;font-weight:650}
-.project-summary span {color:var(--muted);font-size:.85rem}
+.project-summary>span {color:var(--muted);font-size:.85rem}
 .project-links {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--border);position:relative}
 .project-links a,.project-files summary {display:inline-flex;gap:7px;align-items:center;min-height:37px;font-size:.86rem;font-weight:600;color:var(--muted)}
 .project-links .project-explore {color:var(--accent)}

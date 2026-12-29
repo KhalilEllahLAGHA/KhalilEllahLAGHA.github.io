@@ -23,9 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M10 44q7-20 14 0t14 0q3.5-10 7-10' stroke='%23fbbf24' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/type.css?v=10dd41926bba">
-  <link rel="stylesheet" href="css/diagrams.css?v=f89ddac8919e">
-  <script defer src="js/diagrams.js?v=0146ac36f216"></script>
-  <link rel="stylesheet" href="css/style.css?v=cac74aa240c8">
+  <link rel="stylesheet" href="css/diagrams.css?v=c2318c700402">
+  <script defer src="js/diagrams.js?v=88e674994e0c"></script>
+  <link rel="stylesheet" href="css/style.css?v=521ce6998b20">
   <script>
     (function () {
       try {
@@ -39,7 +39,7 @@
   </script>
   <link rel="stylesheet" href="css/project-views.css?v=9ebfe6e97434">
   <script src="js/project-views.js?v=2428cd0abaf2" defer></script>
-  <script src="js/main.js?v=cc87fff16467" defer></script>
+  <script src="js/main.js?v=665f1e0f7177" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -114,7 +114,7 @@
           <p class="subline" data-i18n="focus.intro">Je travaille sur la conversion de puissance, les réseaux électriques et la commande de machines.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#projets" data-i18n="cta.projects">Découvrir mes projets</a>
-            <a class="btn btn-ghost js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=31b4c6bba666" target="_blank" rel="noopener" data-i18n="cta.cv">Voir mon CV</a>
+            <a class="btn btn-ghost js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=922246dc8a26" target="_blank" rel="noopener" data-i18n="cta.cv">Voir mon CV</a>
           </div>
         </div>
         <div class="scope-art">
@@ -152,7 +152,7 @@
           <p class="section-intro" data-i18n="focus.gallery">Choisissez un domaine ou explorez directement les schémas et les résultats.</p>
         </div>
         <div class="project-filters" role="group" aria-label="Filtrer les projets" data-i18n-aria="aria.filters" hidden>
-          <button class="project-filter" type="button" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Tous</span><span class="filter-count">09</span></button>
+          <button class="project-filter" type="button" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Tous</span><span class="filter-count">10</span></button>
           <button class="project-filter" type="button" data-filter="power" aria-pressed="false" data-i18n="filter.power">Énergie & machines</button>
           <button class="project-filter" type="button" data-filter="control" aria-pressed="false" data-i18n="filter.control">Commande</button>
           <button class="project-filter" type="button" data-filter="ai" aria-pressed="false" data-i18n="filter.ai">Intelligence artificielle</button>
@@ -207,7 +207,60 @@
               <div class="project-links"><a class="project-explore" href="projects/pemfc-internship.html"><span data-i18n="proj.explore">Découvrir le projet</span><span aria-hidden="true">↗</span></a><details class="project-files"><summary><span lang="fr">Fichiers</span><span lang="en">Files</span> <span aria-hidden="true">+</span></summary><div><a class="project-source" href="reports/Khalil_Lagha_PEMFC_Internship_Report.pdf" download="Khalil_Lagha_PEMFC_Internship_Report.pdf"><span data-i18n="pemfc.report">Rapport de stage</span> ↓</a><a class="project-source" href="https://github.com/KhalilEllahLAGHA/PEMFC_Internship_codes" target="_blank" rel="noopener">GitHub ↗</a></div></details></div>
             </div>
           </article>
-          <article id="power-grid-analysis" class="card project-card reveal" data-category="power">
+          <article class="project-card grid-feature lift-feature reveal" data-category="power" id="lift-dc-dc-converter">
+              <div class="project-body">
+                <span class="card-meta"><span lang="fr">M2 CSEE · Projet en cours</span><span lang="en">M2 CSEE · In progress</span></span>
+                <h3><span lang="fr">Convertisseur <span class="unit-group">DC–DC</span> pour ascenseur</span><span lang="en"><span class="unit-group">DC–DC</span> converter for a lift drive</span></h3>
+                <p><span lang="fr">En équipe, je compare le freinage par récupération et le freinage sur résistance. J’étudie l’effet de la fréquence de découpage sur les pertes, la température de jonction et les perturbations conduites.</span><span lang="en">My team is comparing regenerative and resistive braking. I study how switching frequency affects losses, junction temperature and conducted electromagnetic interference.</span></p>
+                <div class="project-summary"><strong><span lang="fr">294,3 kJ</span><span lang="en">294.3 kJ</span></strong><span><span lang="fr">énergie potentielle libérée à la descente</span><span lang="en">potential energy released on descent</span></span></div>
+                <div class="project-links"><a class="project-explore" href="projects/lift-dc-dc-converter.html"><span data-i18n="proj.explore">Découvrir le projet</span><span aria-hidden="true">↗</span></a></div>
+              </div>
+              <!-- lift begin --><div class="interactive-diagram lift-study" data-brake="recovery">
+    <div class="diagram-head"><span><span lang="fr">Énergie en descente</span><span lang="en">Energy on descent</span></span><span><span lang="fr">30 m · 30 s</span><span lang="en">30 m · 30 s</span></span></div>
+    <svg viewBox="0 0 640 329" role="img" aria-label="En descente, la machine renvoie de l’énergie à la source ou à la résistance de freinage." data-label-fr="En descente, la machine renvoie de l’énergie à la source ou à la résistance de freinage." data-label-en="The descending lift drives the motor as a generator. Energy returns to the supply or heats the braking resistor.">
+      <g class="lift-structure">
+        <path d="M37 273V41 M117 123V273 M77 132V88a27 27 0 1 1 54 0"/>
+        <circle cx="104" cy="88" r="20"/><circle cx="104" cy="88" r="6"/>
+        <path d="M104 88H196" stroke-dasharray="6 6"/>
+        <rect x="48" y="132" width="57" height="80" rx="4"/><path d="M55 202V147H98V202H55 M76.5 147V202"/>
+        <path class="gravity" d="M77 225V264 M67 254L77 265 87 254"/>
+        <circle class="machine" cx="230" cy="88" r="34"/>
+        <path class="shaft" d="M196 88H173"/>
+        <path class="rotor" d="M215 96V80L230 94L245 80V96"/>
+      </g>
+      <g class="brake-path shared"><path class="line" d="M264 88H302V164H335"/><path class="flow" d="M264 88H302V164H335"/></g>
+      <g class="brake-path regen"><path class="line" d="M335 164V76H383 M474 76H529"/><path class="flow" d="M335 164V76H383 M474 76H529"/></g>
+      <g class="brake-path heat"><path class="line" d="M335 164V240H422"/><path class="flow" d="M335 164V240H422"/></g>
+      <circle cx="335" cy="164" r="5" class="brake-join"/>
+      <g class="brake-icon regen">
+        <rect x="383" y="45" width="91" height="62" rx="7"/><path d="M388 101L468 50M399 62H424M399 70H424M437 85H461M437 93H461"/>
+        <rect x="529" y="45" width="73" height="62" rx="8"/><path d="M546 76H563M554.5 67.5V84.5M575 76H589"/>
+        <path class="arrow" d="M510 68L519 76 510 84"/>
+      </g>
+      <g class="brake-icon heat">
+        <rect x="422" y="222" width="83" height="36" rx="1"/><path d="M505 240H525"/>
+        <path d="M550 257q10-9 0-17t0-17M569 257q10-9 0-17t0-17M588 257q10-9 0-17t0-17" class="heat-lines"/>
+        <path class="arrow" d="M389 232L398 240 389 248"/>
+      </g>
+      <g class="circuit-labels">
+        <g transform="translate(77 301)"><text class="if-fr">Cabine</text><text class="if-en">Lift car</text></g>
+        <g transform="translate(219 153)"><text class="if-fr">Machine CC</text><text class="if-en">DC machine</text></g>
+        <g class="regen"><g transform="translate(428 139)"><text class="if-fr">DC–DC</text><text class="if-en">DC–DC</text></g><g transform="translate(562 139)"><text class="if-fr">Source</text><text class="if-en">Supply</text></g></g>
+        <g class="heat"><g transform="translate(461 296)"><text class="if-fr">Résistance</text><text class="if-en">Resistor</text></g><g transform="translate(573 296)"><text class="if-fr">Chaleur</text><text class="if-en">Heat</text></g></g>
+      </g>
+    </svg>
+    <div class="line-tools" hidden>
+      <div class="route-switch" role="group" aria-label="Mode de freinage" data-label-fr="Mode de freinage" data-label-en="Braking method">
+        <button type="button" data-braking="recovery" aria-pressed="true"><span lang="fr">Récupération</span><span lang="en">Regenerative</span></button>
+        <button type="button" data-braking="resistor" aria-pressed="false"><span lang="fr">Résistance</span><span lang="en">Resistive</span></button>
+      </div>
+    </div>
+    <div class="route-note" aria-live="polite" aria-atomic="true">
+      <p data-effect="recovery"><span lang="fr">La machine fonctionne en génératrice. Le convertisseur renvoie l’énergie vers une source réversible.</span><span lang="en">The motor acts as a generator. The converter returns energy to a supply that can absorb it.</span></p>
+      <p data-effect="resistor" hidden><span lang="fr">La source est isolée. La résistance de freinage dissipe l’énergie fournie par la machine sous forme de chaleur.</span><span lang="en">The supply is disconnected. The braking resistor dissipates the energy from the machine as heat.</span></p>
+    </div></div><!-- lift end -->
+            </article>
+            <article id="power-grid-analysis" class="card project-card reveal" data-category="power">
             <!-- views card power-grid-analysis -->
 <div class="project-views" data-project-views><div class="view-stage"><figure id="card-power-grid-analysis-0" class="view-panel"><a class="view-image sage" href="projects/power-grid-analysis.html" data-figure-link="card"><img src="assets/projects/ieee14-topology.svg" width="760" height="396" alt="Cas IEEE 14. Les 20 branches relient les nœuds slack, PV et PQ." data-figure-alt-fr="Cas IEEE 14. Les 20 branches relient les nœuds slack, PV et PQ." data-figure-alt-en="IEEE 14-bus case. Its 20 branches connect the slack, PV and PQ buses." loading="lazy" decoding="async"><span class="view-action"><span lang="fr">Ouvrir le projet</span><span lang="en">Open project</span></span></a><figcaption id="card-power-grid-analysis-0-caption"><span lang="fr">Cas IEEE 14. Les 20 branches relient les nœuds slack, PV et PQ.</span><span lang="en">IEEE 14-bus case. Its 20 branches connect the slack, PV and PQ buses.</span></figcaption></figure><figure id="card-power-grid-analysis-1" class="view-panel" hidden><a class="view-image paper" href="projects/power-grid-analysis.html" data-figure-link="card"><img data-file="assets/projects/grid-loadflow-iterations.png" width="760" height="396" alt="Nombre d’itérations des trois méthodes de calcul du load flow." data-figure-alt-fr="Nombre d’itérations des trois méthodes de calcul du load flow." data-figure-alt-en="Iteration counts for the three load-flow methods." loading="lazy" decoding="async"><span class="view-action"><span lang="fr">Ouvrir le projet</span><span lang="en">Open project</span></span></a><figcaption id="card-power-grid-analysis-1-caption"><span lang="fr">Nombre d’itérations des trois méthodes de calcul du load flow.</span><span lang="en">Iteration counts for the three load-flow methods.</span></figcaption></figure></div><div class="view-switcher" role="group" aria-label="Vues du projet" data-views-group hidden><button type="button" aria-controls="card-power-grid-analysis-0" aria-pressed="true"><span lang="fr">Topologie</span><span lang="en">Topology</span></button><button type="button" aria-controls="card-power-grid-analysis-1" aria-pressed="false"><span lang="fr">Convergence</span><span lang="en">Convergence</span></button></div></div>
 <!-- /views -->
@@ -541,7 +594,7 @@
             <h3 id="cv-title" data-i18n="docs.cv.title">CV en électrotechnique</h3>
             <p data-i18n="docs.cv.info">Formation, stages et projets techniques · PDF en français · 2 pages</p>
           </div>
-          <a class="js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=31b4c6bba666" download data-i18n="docs.cv.action">Télécharger le CV</a>
+          <a class="js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=922246dc8a26" download data-i18n="docs.cv.action">Télécharger le CV</a>
         </section>
         <div class="doc-grid">
           <a class="doc-card reveal" href="reports/releve-de-notes.pdf" target="_blank" rel="noopener">
@@ -586,7 +639,7 @@
         <h2 class="contact-heading reveal" data-i18n="contact.heading">Échanger sur mes projets</h2>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="mailto:laghakhalil.c@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="contact.mail">M'écrire</span></a>
-          <a class="btn btn-ghost js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=31b4c6bba666" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="cta.cvshort">Voir mon CV</span></a>
+          <a class="btn btn-ghost js-cv-design" hreflang="fr" href="cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=922246dc8a26" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="cta.cvshort">Voir mon CV</span></a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/khalil-ellah-lagha" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/KhalilEllahLAGHA" target="_blank" rel="noopener">GitHub</a>
         </div>

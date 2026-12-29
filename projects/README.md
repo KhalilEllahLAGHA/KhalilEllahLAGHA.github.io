@@ -1,12 +1,13 @@
 # Project case studies
 
-Nine standalone project pages extend the existing portfolio. Each page contains
+Ten standalone project pages extend the existing portfolio. Each page contains
 French and English content, a visual introduction, four reading chapters,
 documented results, source links, and navigation to the next project.
 
 ## Pages
 
 - [Industrial network and data-centre UPS](industrial-network-ups.html)
+- [Lift drive, thermal design and conducted interference](lift-dc-dc-converter.html)
 - [Siemens STEP 7 and operator interface](step7-automation.html)
 - [PEMFC internship at GIPSA-lab](pemfc-internship.html)
 - [Power-grid analysis](power-grid-analysis.html)
@@ -19,8 +20,8 @@ documented results, source links, and navigation to the next project.
 ## Editing and rebuilding
 
 `build_project_pages.py` holds the bilingual case studies and report links.
-`interactive_projects.py` supplies the network and PLC studies, including the diagrams.
-`../js/diagrams.js` handles the path and start/stop controls.
+`interactive_projects.py` supplies the network, lift drive and PLC studies, including the diagrams.
+`../js/diagrams.js` handles the network path, brake selection and PLC start/stop controls.
 `project_views.py` defines the technical figures, view selectors and captions
 used in both the homepage gallery and the project introductions. To rebuild, run:
 
@@ -29,7 +30,7 @@ python projects/build_project_pages.py
 ```
 
 Run the command from the portfolio root. The builder uses Python's standard
-library and writes the nine HTML files into this directory. It also refreshes
+library and writes the ten HTML files into this directory. It also refreshes
 the marked figure blocks in the homepage. Shared viewer styles and behaviour
 are in `../css/project-views.css` and `../js/project-views.js`.
 
