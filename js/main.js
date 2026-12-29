@@ -24,7 +24,7 @@
   var EN = {
     'pemfc.meta': 'GIPSA-lab · Research internship',
     'pemfc.h': 'PEMFC internship at GIPSA-lab',
-    'pemfc.p': 'Fuel cell modelling from experimental data and partial implementation of PI current control.',
+    'pemfc.p': 'Fuel cell modelling from experimental data and a proposed PI controller for stack current.',
     'pemfc.metric': '10 cells',
     'pemfc.metric.label': 'modelling and experimental tests',
     'pemfc.report': 'Internship report',
@@ -104,7 +104,7 @@
     'exp.title': 'Experience',
     'x1.date': '04 → 07/2026 · 3.5 months', 'x1.role': 'Research Intern',
     'x1.p1': 'Modelled a ten-cell PEM fuel cell stack. Voltage RMSE ranged from 1.8 to 10.2 mV across the seven active cells on 116 samples held back from the same experiment.',
-    'x1.p2': 'Designed and partially implemented PI control of stack current with a DC-DC boost converter. Closed-loop testing on the bench remained to be completed.',
+    'x1.p2': 'Proposed PI control of stack current using a boost converter. Closed-loop bench testing remained unfinished.',
     'x2.date': '2025 · 1 month', 'x2.role': 'Intern',
     'x2.p1': 'International industrial immersion · technical summaries (directional drilling) · NEST & SIPP Level 2 HSE certifications.',
     'x2.t2': 'International',
@@ -195,8 +195,8 @@
   if (window.PAGE_EN) { Object.assign(EN, window.PAGE_EN); }
 
   var CVP = Object.assign({
-    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=878285f3fee5', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=8aa82d077423',
-    atsFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_ATS_FR.pdf?v=9bda58e21801', atsEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_ATS_EN.pdf?v=0e4216fa2791'
+    designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=4e9d78c91abe', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=1b2cce715cca',
+    atsFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_ATS_FR.pdf?v=a4f3b98d810b', atsEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_ATS_EN.pdf?v=7096320045f2'
   }, window.PAGE_CV || {});
 
   var EN_ARIA = { 'aria.nav': 'Main navigation', 'aria.menu': 'Menu', 'aria.chips': 'Areas of interest', 'aria.scroll': 'Scroll to About', 'aria.top': 'Back to top', 'aria.brand': 'Khalil Lagha — home', 'aria.profile': 'Profile at a glance', 'aria.filters': 'Filter projects' };
