@@ -641,10 +641,10 @@ PAGES = [
                'validation': True,
                'credits': [['Crédit pour la méthode de bobinage : Dolomites et l’article de Luigi Alberti, '
                             '« Koil: A Tool to Design the Winding of Rotating Electric Machinery », ICEM 2018. '
-                            'L’application utilise sa propre implémentation.',
+                            'La version publiée calcule les connexions directement. Une autre version archivée importe le module Koil.',
                             'Winding-method credit: Dolomites and Luigi Alberti’s article, '
                             '“Koil: A Tool to Design the Winding of Rotating Electric Machinery”, ICEM 2018. '
-                            'The application uses its own implementation.']],
+                            'The published version computes the coil connections directly. A second archived version imports the Koil module.']],
                'references': [['Dolomites · méthode de bobinage',
                                'Dolomites · winding method',
                                'https://gitlab.com/LuigiAlberti/dolomites-python'],
