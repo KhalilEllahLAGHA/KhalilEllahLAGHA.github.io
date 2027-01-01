@@ -41,26 +41,23 @@ PAGES = [
                                    'the model.')],
                    'points': []},
                   {'id': 'method',
-                   'title': ('Construire un modèle à partir des mesures', 'Building a model from measurements'),
-                   'intro': ('Sous MATLAB/Simulink, j’ai modélisé une pile PEMFC de dix cellules. Pour comparer le '
-                             'modèle aux mesures, j’ai séparé les données dans l’ordre où elles ont été '
-                             'enregistrées.',
-                             'I modelled a ten-cell PEM fuel cell stack in MATLAB and Simulink. To assess the model, '
-                             'I split the measurements in the order in which they were recorded.'),
+                   'title': ('Deux approches pour une même pile', 'Two approaches to the same stack'),
+                   'intro': ('J’ai modélisé une pile de dix cellules sous MATLAB/Simulink. Pour tester séparément une relation empirique entre tension et courant, j’ai retenu les cellules 3 à 9 de l’essai 19. J’ai estimé le courant à partir de la tension de pile et d’une résistance supposée de 25 Ω.',
+                             'I modelled a ten-cell stack in MATLAB and Simulink. To test a separate empirical relationship between voltage and current, I selected cells 3 to 9 in experiment 19. I estimated current from stack voltage assuming a 25 Ω load.'),
                    'paragraphs': [],
                    'points': [],
                    'flow': [('Sélectionner',
                              'Select',
-                             'Repérer la fenêtre de fonctionnement actif de la pile.',
-                             'Identify the interval in which the stack was delivering current.'),
+                             'Repérer la partie en charge de l’essai.',
+                             'Identify the loaded interval of the run.'),
                             ('Ajuster',
                              'Fit',
-                             'Estimer les paramètres du modèle à partir du début de cette fenêtre.',
-                             'Estimate model parameters from the start of that interval.'),
+                             'Ajuster deux coefficients par cellule sur les premières observations retenues.',
+                             'Fit two coefficients per cell to the first part of the selected data.'),
                             ('Comparer',
                              'Compare',
-                             'Conserver les mesures suivantes pour examiner les tensions calculées.',
-                             'Use subsequent measurements to check predicted cell voltages.')]},
+                             'Comparer les tensions calculées aux mesures suivantes du même essai.',
+                             'Compare predicted voltages with later measurements from the same run.')]},
                   {'id': 'evidence',
                    'title': ('Ce que la comparaison permet de conclure', 'What the comparison shows'),
                    'intro': ('J’ai comparé les tensions calculées aux tensions mesurées sur la partie de l’essai '
@@ -76,12 +73,8 @@ PAGES = [
                    'points': []},
                   {'id': 'takeaway',
                    'title': ('Régler le courant de pile en simulation', 'Controlling stack current in simulation'),
-                   'intro': ('J’ai implémenté en simulation une commande PI du courant de pile par convertisseur '
-                             'boost. Le régulateur ajuste le rapport cyclique à partir de l’écart entre le courant '
-                             'de consigne et le courant simulé.',
-                             'I implemented a PI current controller in simulation with a boost converter. The '
-                             'controller adjusts the duty cycle in response to the difference between the reference '
-                             'current and the simulated stack current.'),
+                   'intro': ('Le mémoire présente le principe de la commande. En simulation, j’ai utilisé un régulateur PI pour ajuster le rapport cyclique du convertisseur boost à partir de l’écart entre le courant demandé et le courant simulé.',
+                             'The report presents the control concept. In simulation, I used a PI controller to adjust the boost converter duty cycle based on the difference between the reference current and the simulated current.'),
                    'paragraphs': [('L’implémentation sur le banc est restée inachevée à la fin du stage. Les essais '
                                    'en boucle fermée restent à réaliser.',
                                    'The bench implementation was incomplete at the end of the internship. '
@@ -140,33 +133,36 @@ PAGES = [
                                'What does each solver gain in accuracy and time?')]},
                   {'id': 'method',
                    'title': ('Trois chemins vers le load flow', 'Three routes to load flow'),
-                   'intro': ('Le cœur du projet compare Gauss–Seidel, Newton–Raphson et la méthode découplée rapide BX '
-                             'sur les mêmes réseaux et avec les mêmes catégories de bus.',
-                             'The core of the project compares Gauss–Seidel, Newton–Raphson and BX fast-decoupled load '
-                             'flow on the same networks and bus categories.'),
-                   'paragraphs': [('Le constructeur Ybus additionne correctement les branches parallèles et intègre les '
-                                   'transformateurs. Zbus est obtenue par construction directe ; l’écart maximal avec '
-                                   'inv(Ybus) sert de contrôle sur les réseaux où cette comparaison est possible.',
-                                   'The Ybus builder accumulates parallel branches and incorporates transformers. Zbus '
-                                   'uses a direct building algorithm; maximum error against inv(Ybus) serves as a check '
-                                   'where that comparison is defined.'),
-                                  ('Gauss–Seidel et Newton–Raphson prennent en compte les contraintes de puissance '
-                                   'réactive des bus PV ; la version découplée rapide BX sert à comparer une formulation '
-                                   'différente sans cette gestion des limites. Leurs itérations et résultats sont '
-                                   'étudiés de 3 à 118 nœuds, dont les cas IEEE 14, 30, 57 et 118.',
-                                   'Gauss–Seidel and Newton–Raphson handle PV-bus reactive-power limits; the BX '
-                                   'fast-decoupled version provides a different formulation for comparison without that '
-                                   'limit handling. Their iterations and outputs are studied from 3 to 118 buses, '
-                                   'including IEEE 14, 30, 57 and 118 cases.')],
+                   'intro': ('J’ai comparé Gauss–Seidel, Newton–Raphson et le découplage rapide sur les mêmes '
+                             'réseaux. Les compteurs de Newton–Raphson vont de trois à cinq itérations sur les '
+                             'quatorze cas.',
+                             'I compared Gauss–Seidel, Newton–Raphson and fast decoupled load flow on the same '
+                             'networks. Reported Newton–Raphson counts range from three to five iterations across '
+                             'the fourteen cases.'),
+                   'paragraphs': [('Chaque branche contribue à la matrice d’admittance Ybus, y compris les lignes '
+                                   'parallèles et les transformateurs. J’ai construit la matrice d’impédance Zbus '
+                                   'par ajout de branches, puis comparé le résultat à l’inverse de Ybus sur les '
+                                   'treize réseaux où cet inverse existe.',
+                                   'Each branch contributes to the admittance matrix Ybus, including parallel lines '
+                                   'and transformers. I built the impedance matrix Zbus by adding branches, then '
+                                   'compared it with the inverse of Ybus on the thirteen systems where that inverse '
+                                   'exists.'),
+                                  ('Dans les scripts archivés, les trois méthodes contrôlent les limites de '
+                                   'puissance réactive des nœuds PV lorsque la borne haute dépasse la borne basse. '
+                                   'En découplé rapide, une boucle externe traite les dépassements en convertissant '
+                                   'les nœuds concernés en PQ.',
+                                   'In the archived scripts, all three methods check PV-bus reactive power limits '
+                                   'when the upper bound exceeds the lower bound. In fast decoupled load flow, an '
+                                   'outer loop switches buses that exceed a valid limit to PQ.')],
                    'points': [('Gauss–Seidel',
                                'Itération accélérée et contrôle des limites Q des bus PV.',
                                'Accelerated iteration and PV-bus reactive-limit handling.'),
                               ('Newton–Raphson',
                                'Formulation rectangulaire pour résoudre les inconnues du réseau.',
                                'Rectangular-coordinate formulation for solving network unknowns.'),
-                              ('BX',
-                               'Découplage rapide pour confronter coût de calcul et résultat.',
-                               'Fast-decoupled formulation for comparing computational cost and output.')],
+                              ('FDLF',
+                               'Résolution séparée des écarts de puissance active et réactive.',
+                               'Separate solutions for active and reactive power mismatches.')],
                    'image': ('grid-loadflow-iterations.png',
                              'Comparaison du nombre d’itérations des méthodes de load flow',
                              'Load-flow iteration comparison chart',
@@ -192,29 +188,32 @@ PAGES = [
                              'Transient stability examines machine evolution after the fault and line opening.')]},
                   {'id': 'evidence',
                    'title': ('Du régime établi au défaut', 'From steady state to a fault'),
-                   'intro': ('Après le load flow, une séquence défaut puis ouverture de ligne alimente un modèle '
-                             'classique de stabilité transitoire. L’angle rotorique est intégré avec la méthode d’Euler.',
-                             'After load flow, a fault and line-opening sequence feeds a classical transient-stability '
-                             'model. Rotor angle is integrated with Euler’s method.'),
-                   'paragraphs': [('Le test numérique documenté porte sur quatorze réseaux pour les matrices et '
-                                   'solveurs, avec un cas à six nœuds pour la stabilité. Sur le cas IEEE 118, les pertes '
-                                   'calculées de 131,96 MW correspondent à la référence citée dans le projet ; Zbus et '
-                                   'inv(Ybus) concordent à la précision machine sur les réseaux ancrables.',
-                                   'The documented numerical suite covers fourteen networks for matrices and solvers, '
-                                   'plus a six-bus stability case. On IEEE 118, computed losses of 131.96 MW match the '
-                                   'reference cited in the project; Zbus and inv(Ybus) agree to machine precision on '
-                                   'anchorable networks.'),
-                                  ('Il s’agit d’une étude de simulation et de comparaison numérique. Elle n’établit pas '
-                                   'une validation sur réseau réel ; son intérêt est de relier modèle, algorithme et '
-                                   'interprétation des résultats dans un même outil.',
-                                   'This is a simulation and numerical-comparison study, not validation on an operating '
-                                   'grid. Its value is connecting model, algorithm and interpretation within one tool.')],
+                   'intro': ('Sur le réseau à six nœuds, j’ai simulé un court-circuit au nœud 6, puis l’ouverture '
+                             'de la ligne 4–6. À chaque pas, le calcul actualise d’abord la vitesse des machines '
+                             'puis leur angle rotorique.',
+                             'On the six-bus network, I simulated a short circuit at bus 6 followed by opening line '
+                             '4–6. Each step updates machine speeds first, then rotor angles.'),
+                   'paragraphs': [('Pour le cas IEEE 118, les pertes calculées atteignent 131,96 MW, soit 3,02 % de '
+                                   'la production. Sur les treize réseaux inversibles, le plus grand écart entre '
+                                   'Zbus et l’inverse de Ybus vaut 3,8 × 10⁻¹².',
+                                   'In the IEEE 118-bus case, calculated losses reach 131.96 MW, or 3.02% of '
+                                   'generation. Across the thirteen systems with invertible Ybus, the largest '
+                                   'difference between Zbus and the inverse of Ybus is 3.8 × 10⁻¹².'),
+                                  ('Pour sept durées de défaut, j’ai comparé les angles des machines 2 et 3 à celui '
+                                   'de la machine 1 sur deux secondes. L’écart maximal passe de 134,8° pour 0,45 s '
+                                   'à 322,7° pour 0,50 s. Ces deux cas encadrent le franchissement du seuil de 180° '
+                                   'dans cette simulation.',
+                                   'For seven fault durations, I compared the angles of machines 2 and 3 with that '
+                                   'of machine 1 over two seconds. Maximum separation rises from 134.8° at 0.45 s '
+                                   'to 322.7° at 0.50 s. These two cases bracket the 180° threshold crossing in '
+                                   'this simulation.')],
                    'points': [],
                    'image': ('grid-transient-stability.png',
                              'Évolution transitoire de l’angle rotorique après défaut',
                              'Transient rotor-angle response after a fault',
-                             'La réponse transitoire complète l’analyse de régime établi.',
-                             'The transient response complements steady-state analysis.')},
+                             'Pour un défaut éliminé après 0,20 s, les angles relatifs restent bornés sur les 1,5 s '
+                             'observées.',
+                             'For a fault cleared after 0.20 s, the relative angles remain bounded over the 1.5 s window.')},
                   {'id': 'takeaway',
                    'title': ('Ce que montre le projet', 'What this project demonstrates'),
                    'intro': ('Un même réseau peut être abordé par ses matrices, son équilibre de puissance et sa '
@@ -244,8 +243,8 @@ PAGES = [
                  'simulated IGBT inverter.'),
      'scope': ('Projet individuel · Python / MATLAB / Simulink', 'Individual project · Python / MATLAB / Simulink'),
      'metrics': [('3', 'implémentations comparables', 'comparable implementations'),
-                 ('52–95 ms', 'établissement des échelons de vitesse', 'speed-step settling range'),
-                  ('0,800 Wb', 'flux rotorique maintenu', 'maintained rotor flux')],
+                 ('52–95 ms', 'établissement à ±10 tr/min', 'settling within ±10 rpm'),
+                  ('0,800 Wb', 'flux rotorique en fin d’essai', 'final rotor flux')],
      'hero_image': ('foc-control.svg',
                     'Chaîne de commande FOC et retours de vitesse et de courant',
                     'FOC control chain with speed and current feedback',
@@ -358,19 +357,19 @@ PAGES = [
                              'axe temporel et proviennent d’un même calcul Python.',
                              'A speed trace alone hides the cause of deviations. These four views share one time axis '
                              'and come from the same Python simulation.'),
-                   'paragraphs': [('Les changements de consigne demandent une accélération, un freinage ou une '
-                                   'inversion. Le couple électromagnétique change pour produire cette évolution. '
-                                   'L’application de la charge provoque, elle, un creux de vitesse que la boucle corrige '
-                                   'en augmentant la demande de couple.',
-                                   'Reference changes demand acceleration, braking or reversal. Electromagnetic torque '
-                                   'changes to produce that motion. Applying load instead causes a speed dip, which the '
-                                   'loop corrects by increasing torque demand.'),
-                                  ('La référence de flux reste fixée à 0,8 Wb : sa courbe montre la montée initiale puis '
-                                   'le maintien du flux, et non une consigne de défluxage. Les courants id et iq '
-                                   'permettent de lire séparément l’aimantation et l’effort de couple.',
-                                   'Flux reference stays at 0.8 Wb: its trace shows initial build-up and subsequent flux '
-                                   'control, not a field-weakening command. The id and iq traces distinguish '
-                                     'magnetisation from torque effort.'),
+                   'paragraphs': [('Après les quatre échelons, la vitesse entre dans la bande de ±10 tr/min en 71 à '
+                                   '95 ms sous Python, en 52 à 70 ms avec les blocs Simulink et en 57,5 à 73,1 ms '
+                                   'dans Simscape en SVPWM. À l’application de la charge, le creux de vitesse '
+                                   'approche 69 tr/min dans les trois modèles.',
+                                   'Across the four speed steps, settling within ±10 rpm takes 71–95 ms in Python, '
+                                   '52–70 ms with basic Simulink blocks and 57.5–73.1 ms in the Simscape SVPWM '
+                                   'model. Applying the load causes a speed dip of about 69 rpm in all three '
+                                   'models.'),
+                                  ('La consigne de flux reste à 0,8 Wb. Le courant id établit l’aimantation au '
+                                   'démarrage puis la maintient. Les variations de iq suivent la demande de couple.',
+                                   'The flux reference stays at 0.8 Wb. The d-axis current builds up '
+                                     'magnetisation at start-up and then maintains it. Changes in q-axis current '
+                                     'follow torque demand.'),
                                     ('À 0,55 s, la charge de +10 N·m provoque le creux de vitesse. À 1,30 s puis '
                                      '1,80 s, le couple et iq deviennent temporairement négatifs pour ralentir puis '
                                      'inverser la rotation. Leur retour à des valeurs positives à vitesse négative '
@@ -470,8 +469,8 @@ PAGES = [
  'hero_image': ['winding-parameters-app.png',
                 'Interface PyQt6 sombre : nombre de phases, encoches, pôles totaux et dessin du bobinage',
                 'Dark PyQt6 interface: phase count, slots, total poles and winding drawing',
-                'L’interface actuelle : des réglages compacts et une grande zone d’étude.',
-                'The current interface: compact controls and a larger study area.'],
+                'Réglage du bobinage triphasé à 36 encoches, 4 pôles et deux couches.',
+                'Setting up the three-phase winding with 36 slots, four poles and two layers.'],
  'chapters': [{'id': 'problem',
                'title': ['Le problème : relier les connexions au champ',
                          'The problem: connect coils to their field'],
@@ -515,11 +514,8 @@ PAGES = [
                                'span in slots. The matrix retains explicit phase and layer metadata: six '
                                'rows can therefore represent six-phase single-layer or three-phase '
                                'double-layer windings without ambiguity.'],
-                              ['Le projet reste un travail d’équipe. Les figures sont des résultats de '
-                               'simulation, à perméabilités imposées, et non des mesures sur une machine '
-                               'physique.',
-                               'This remains a team project. Figures are simulation results with prescribed permeabilities, '
-                               'rather than measurements on a physical machine.']],
+                              ['Nous avons développé l’application en équipe. Dans mon rapport, je compare trois bobinages à partir de simulations à perméabilités imposées.',
+                               'We developed the application as a team. In my report I compare three windings using simulations with prescribed permeabilities.']],
                'points': [],
                'image': ['winding-machine-app.png',
                          'Géométrie de la machine dans l’application PyQt6',
@@ -630,14 +626,8 @@ PAGES = [
                'points': []},
               {'id': 'takeaway',
                'title': ['Vérification, limites et références', 'Verification, limits and references'],
-               'intro': ['Un résidu faible vérifie la résolution du système discret. La fidélité du champ '
-                         'demande aussi un raffinement et une référence indépendante. L’audit FEMM du 12 '
-                         'novembre 2026 reste présenté ci-dessous comme un résultat antérieur ; il ne valide '
-                         'pas automatiquement les nouveaux cas multiphasés.',
-                         'A small residual checks the discrete-system solve. Field accuracy also needs '
-                         'refinement and an independent reference. The 12 November 2026 FEMM audit remains '
-                         'below as earlier evidence; it does not automatically validate the new multiphase '
-                         'cases.'],
+               'intro': ['Un résidu faible vérifie la résolution du système discret. Pour évaluer la précision du champ, nous avons aussi comparé plusieurs maillages à une référence par éléments finis. La comparaison FEMM du 12 novembre 2026 porte uniquement sur le cas triphasé à 36 encoches.',
+                         'A small residual checks the solution of the discrete system. To assess field accuracy, we also compared several meshes with a finite element reference. The FEMM comparison dated 12 November 2026 covers only the three-phase, 36-slot case.'],
                'paragraphs': [['La validation intégrée construit FEMM à partir du bobinage actif, des '
                                'courants, de Wt, des dimensions, des perméabilités et de la longueur axiale. '
                                'FEMM reste ouvert sur la solution pour inspecter |B|, les contours et les '
@@ -662,7 +652,8 @@ PAGES = [
                                'Luigi Alberti · KOIL · ICEM 2018 · pp. 805–811',
                                'https://doi.org/10.1109/ICELMACH.2018.8507004']],
                'points': []}],
- 'reports': None,
+ 'reports': ('../reports/rapport-bobinages-multiphases.pdf', '../reports/rapport-bobinages-multiphases.pdf'),
+     'report_label': ('Rapport PDF ↗', 'Report · FR PDF ↗'),
  'source_download': 'https://github.com/KhalilEllahLAGHA/Winding-and-flux-analysis-program/archive/refs/heads/main.zip',
  'repo': 'https://github.com/KhalilEllahLAGHA/Winding-and-flux-analysis-program'},
     {'slug': 'dc-motor-cascade-control',
@@ -675,8 +666,8 @@ PAGES = [
                  'with Simulink blocks, then simulated the thyristor bridge and motor in Simscape Electrical.'),
      'scope': ('ENP d’Alger · Simulink / Simscape Electrical', 'ENP Algiers · Simulink / Simscape Electrical'),
      'metrics': [('2', 'boucles de régulation imbriquées', 'nested feedback loops'),
-                 ('6', 'pulses du redresseur triphasé', 'pulses in the three-phase rectifier'),
-                 ('220 V', 'point nominal étudié', 'studied nominal voltage')],
+                 ('6', 'pulsations par période du réseau', 'pulses per supply cycle'),
+                 ('220 V', 'tension efficace entre phases', 'line-to-line RMS supply voltage')],
      'hero_image': ('dc-motor-cascade.svg',
                     'Architecture des deux boucles de commande en cascade',
                     'Block diagram of the two cascade-control loops',
@@ -706,17 +697,20 @@ PAGES = [
                                'Speed and load-disturbance rejection.')]},
                   {'id': 'method',
                    'title': ('Du schéma-blocs à Simscape Electrical', 'From block diagram to Simscape Electrical'),
-                   'intro': ('J’ai conservé les deux boucles et leurs retours de mesure. J’ai remplacé le modèle moyen '
-                             'de l’entraînement par un circuit qui calcule la tension d’induit à chaque commutation. '
-                             'Les deux simulations suivent leurs scénarios d’origine, avec des échelons à des instants différents.',
-                             'I kept the two feedback loops and replaced the averaged drive model with a circuit that '
-                             'calculates armature voltage as the thyristors switch. Each simulation uses its original '
-                             'scenario, with speed steps at different times.'),
+                   'intro': ('J’ai conservé les deux régulateurs et leurs retours de mesure. Le modèle Simscape '
+                             'représente les commutations du pont et limite la consigne de courant à ±7 A. Les deux '
+                             'essais utilisent des échelons de vitesse à des instants différents.',
+                             'I kept both controllers and their feedback paths. The Simscape model includes bridge '
+                             'switching and limits the current reference to ±7 A. The two tests apply speed steps '
+                             'at different times.'),
                    'paragraphs': [('Les scripts MATLAB calculent les gains à partir des paramètres du moteur et des '
-                                   'temps de réponse visés. Le rapport détaille le réglage analytique par compensation '
-                                   'pôle–zéro.',
-                                   'The MATLAB scripts calculate gains from the motor parameters and target response '
-                                   'times. The report details the analytical pole-zero cancellation method.')],
+                                   'temps d’établissement visés. Le modèle moyen utilise un gain de 22 V par unité '
+                                   'de commande et une constante de temps de 1,67 ms. Dans le modèle commuté, la '
+                                   'loi en arc cosinus fixe l’angle d’amorçage.',
+                                   'The MATLAB scripts calculate the gains from motor parameters and settling-time '
+                                   'targets. The averaged model uses a gain of 22 V per command unit and a 1.67 ms '
+                                   'time constant. In the switched model, an inverse-cosine law sets the firing '
+                                   'angle.')],
                    'flow': [('Implémentation 1 · Blocs Simulink', 'Implementation 1 · Simulink blocks',
                              'Un bloc du premier ordre représente la tension moyenne du redresseur. Le sous-système '
                              'moteur relie cette tension au courant, puis le couple et la charge à la vitesse. Les '
@@ -741,10 +735,10 @@ PAGES = [
                                        ('dc-motor-block-diagram-response.png',
                                         'Vitesse, courant d’induit et tension moyenne dans le modèle par blocs',
                                         'Speed, armature current and average voltage in the block-based model',
-                                        'Dans ce scénario de 4 s, la consigne passe à 1 000, 3 000 et 1 500 tr/min '
-                                        'à 1, 2 et 3 s, respectivement.',
-                                        'In this 4 s scenario, the reference steps to 1,000, 3,000 and 1,500 rpm at '
-                                        '1, 2 and 3 s, respectively.')],
+                                        'Dans cet essai de 4 s, la consigne passe à 1 000, 3 000 puis 1 500 tr/min '
+                                        'à 1, 2 et 3 s. Sans limiteur de consigne, le courant atteint 13,08 A.',
+                                        'In this 4 s test, the reference steps to 1,000, 3,000 and 1,500 rpm at 1, '
+                                        '2 and 3 s. With no reference limiter, current peaks at 13.08 A.')],
                                    2: [('dc-motor-simscape-diagram.png',
                                         'Circuit Simscape avec source triphasée, pont à thyristors et moteur à courant continu',
                                         'Simscape circuit with three-phase supply, thyristor bridge and DC motor',
@@ -761,10 +755,10 @@ PAGES = [
                    'image': ('dc-motor-simscape-response.png',
                              'Vitesse, courant d’induit et couple électromagnétique simulés dans Simscape',
                              'Speed, armature current and electromagnetic torque simulated in Simscape',
-                             'La consigne de courant atteint 7 A et le courant d’induit mesuré dans le modèle '
-                             'culmine à 7,07 A.',
-                             'The current reference reaches 7 A and the measured armature current in the model '
-                             'peaks at 7.07 A.'),
+                             'La consigne de courant atteint sa limite de 7 A. Le courant d’induit culmine à 7,07 '
+                             'A. À 3 000 tr/min, le bilan de couple pour la charge simulée donne 6,99 A.',
+                             'The current reference reaches its 7 A limit. Armature current peaks at 7.07 A. At '
+                             '3,000 rpm, the torque balance for the simulated load gives 6.99 A.'),
                    'extra_images': [('dc-motor-simscape-rectification.png',
                                      'Tension continue du pont et courant d’induit sur une période réseau',
                                      'Bridge DC voltage and armature current over one AC supply cycle',
@@ -776,16 +770,20 @@ PAGES = [
                                      '0.17 A over this window.')]},
                   {'id': 'takeaway',
                    'title': ('Le réglage vérifié dans Python', 'Cross-checking the tuning in Python'),
-                   'intro': ('J’ai aussi reproduit le calcul des gains en NumPy et SciPy. Le modèle moyen permet de '
-                             'balayer les temps de réponse et de voir leur influence sur le dépassement et le temps '
-                             'd’établissement.',
-                             'I also reproduced the gain calculations in NumPy and SciPy. The averaged model lets '
-                             'me vary the response targets and see how they affect overshoot and settling time.'),
+                   'intro': ('J’ai retrouvé les gains du PI et du PID avec NumPy et SciPy. Les courbes idéales '
+                             'visent un établissement à 1 % en 0,1 s pour le courant et en 1 s pour la vitesse. Le '
+                             'point théorique de 220 V continus à 3 000 tr/min correspond à une charge plus forte '
+                             'que dans Simscape et demande 17,57 A.',
+                             'I reproduced the PI and PID gains in NumPy and SciPy. The ideal responses target 1% '
+                             'settling in 0.1 s for current and 1 s for speed. The theoretical 220 V DC operating '
+                             'point at 3,000 rpm assumes a heavier load than the Simscape model and requires 17.57 '
+                             'A.'),
                    'image': ('dc-motor-response.png',
-                             'Réponse nominale de la cascade calculée avec le modèle moyen dans Python',
-                             'Nominal cascade response calculated with the averaged model in Python',
-                             'Résultat Python au point de fonctionnement étudié de 220 V et 3 000 tr/min.',
-                             'Python result at the studied 220 V, 3,000 rpm operating point.')}],
+                             'Réponses normalisées des deux boucles idéales en fonction du temps',
+                             'Normalised responses of the two ideal loops over time',
+                             'Les courbes Python illustrent séparément les objectifs de réglage des boucles de '
+                             'courant et de vitesse.',
+                             'The Python plots illustrate the current and speed tuning targets separately.')}],
      'reports': ('../reports/dc-motor-cascade-control-report.pdf', '../reports/dc-motor-cascade-control-report-en.pdf'),
      'repo': 'https://github.com/KhalilEllahLAGHA/DC-motor-cascade-control'},
     {'slug': 'mlp-backpropagation',
@@ -820,13 +818,12 @@ PAGES = [
                                    'hidden layer and sigmoid activation. The program selects a data set, performs '
                                    'forward propagation, computes output error and backpropagates gradients to the '
                                    'weights.'),
-                                  ('Le critère d’arrêt porte sur l’erreur de sortie ; l’exécution présente la sortie '
-                                   'finale, les poids appris et le nombre d’itérations. Les petits jeux de données '
-                                   'servent à comprendre le comportement de l’algorithme plutôt qu’à annoncer une '
-                                   'performance industrielle.',
-                                   'Stopping is based on output error; a run shows final output, learned weights and '
-                                   'iteration count. Small teaching data sets help explain the algorithm rather than '
-                                   'support industrial-performance claims.')],
+                                  ('La boucle teste la plus grande erreur absolue de sortie de l’observation en '
+                                   'cours. Elle utilise la sortie calculée avant la dernière correction des poids. '
+                                   'Le programme affiche cette sortie, les poids et le nombre d’itérations.',
+                                   'The loop checks the largest absolute output error for the current observation. '
+                                   'It uses the output calculated before the last weight update. The program '
+                                   'displays that output, the weights and the iteration count.')],
                    'points': [('Entrée',
                                'Jeux d’apprentissage simples et classification binaire.',
                                'Small training sets and binary classification.'),
@@ -834,8 +831,8 @@ PAGES = [
                                'Sigmoïde, erreur, gradient, mise à jour des poids.',
                                'Sigmoid, error, gradient and weight updates.'),
                               ('Lecture',
-                               'Sortie finale, poids et nombre d’itérations.',
-                               'Final output, weights and iteration count.')]},
+                               'Dernière sortie calculée, poids et nombre d’itérations.',
+                               'Last computed output, weights and iteration count.')]},
                   {'id': 'method',
                    'title': ('Deux chemins vers le même gradient', 'Two paths to the same gradient'),
                    'intro': ('La première version privilégie des boucles pédagogiques. La seconde emploie le calcul '
@@ -868,8 +865,9 @@ PAGES = [
                    'image': ('mlp-sequential-training.png',
                              'Illustration de l’apprentissage séquentiel du perceptron',
                              'Illustration of sequential perceptron training',
-                             'L’apprentissage en ligne conserve l’état des poids d’un exemple à l’autre.',
-                             'Online training carries the weights from one example to the next.'),
+                             'Chaque saut de la courbe marque le passage à l’observation suivante. Les poids sont conservés.',
+                             'Each jump in the curve marks the switch to the next observation. The network retains '
+                             'its weights.'),
                    'flow': [('Présenter un exemple',
                              'Present an example',
                              'Les entrées et la réponse attendue définissent ce que le réseau doit apprendre.',
@@ -884,19 +882,23 @@ PAGES = [
                              'Backpropagation indicates how each parameter contributes to the error.'),
                             ('Corriger et vérifier',
                              'Update and check',
-                             'Les paramètres sont ajustés, puis les exemples sont rejoués pour observer l’apprentissage.',
-                             'Parameters are updated, then examples are repeated to observe learning.')]},
+                             'Mettre à jour les poids sur l’observation courante jusqu’au seuil, puis passer à la suivante.',
+                             'Update weights on the current observation until the threshold is met, then move to '
+                             'the next one.')]},
                   {'id': 'evidence',
                    'title': ('Observer l’apprentissage', 'Watch learning happen'),
-                   'intro': ('Le rapport présente la base d’essai, les équations et l’évolution de l’erreur. Le code a '
-                             'été corrigé puis testé sous MATLAB R2024b avant publication open source.',
-                             'The report presents the teaching data, equations and error evolution. The code was '
-                             'corrected and tested in MATLAB R2024b before its open-source publication.'),
-                   'paragraphs': [('La courbe de convergence illustre l’amélioration de l’erreur pendant l’entraînement. '
-                                   'Elle documente ce jeu de données et ce paramétrage ; elle ne doit pas être lue comme '
-                                   'une mesure de généralisation sur des données inconnues.',
-                                   'The convergence curve illustrates training-error reduction. It documents this data '
-                                   'set and configuration; it is not a generalisation measure on unseen data.'),
+                   'intro': ('Les trois essais individuels atteignent leur seuil en 3 709, 528 537 et 5 835 '
+                             'itérations sous MATLAB R2024b. Le deuxième jeu démarre avec des poids symétriques et '
+                             'exige une sortie proche de 1.',
+                             'The three individual runs reach their thresholds in 3,709, 528,537 and 5,835 '
+                             'iterations in MATLAB R2024b. The second case starts with symmetric weights and '
+                             'requires an output close to 1.'),
+                   'paragraphs': [('La sigmoïde vaut 0,5 en zéro, où sa pente vaut 0,25. Pour atteindre 0,999, son '
+                                   'entrée doit dépasser environ 6,91. La pente tombe alors sous 0,001, ce qui '
+                                   'réduit les corrections de poids.',
+                                   'At zero input, the sigmoid equals 0.5 and its slope is 0.25. Reaching 0.999 '
+                                   'requires an input of about 6.91 or higher. The slope then falls below 0.001, '
+                                   'reducing weight updates.'),
                                   ('Le dépôt public conserve les fonctions MATLAB et la licence MIT. Le rapport du TP '
                                    'reste la meilleure entrée pour relier équations, choix d’implémentation et figures.',
                                    'The public repository contains MATLAB functions under the MIT licence. The lab '
@@ -906,38 +908,44 @@ PAGES = [
                    'image': ('mlp-convergence.png',
                              'Courbe de convergence de l’erreur pendant l’apprentissage',
                              'Training-error convergence chart',
-                             'La convergence visualise le calcul itératif, sans prétendre mesurer la généralisation.',
-                             'Convergence visualises iteration without claiming generalisation.')},
+                             'Les trois courbes suivent l’erreur maximale de chaque essai individuel sur des axes '
+                             'logarithmiques.',
+                             'The three curves track the maximum output error in each individual run on logarithmic axes.')},
                   {'id': 'takeaway',
                    'title': ('Ce que démontre le TP', 'What the lab demonstrates'),
-                   'intro': ('La rétropropagation n’est pas ici un mot-clé : chaque transformation et mise à jour est '
-                             'visible dans le code.',
-                             'Backpropagation is not merely a keyword here: every transform and update is visible in the '
-                             'code.'),
-                   'paragraphs': [('C’est une preuve de compréhension des fondements d’un MLP, dans un cadre académique. '
-                                   'Le projet ne revendique ni modèle profond à grande échelle ni déploiement en '
-                                   'production.',
-                                   'It demonstrates understanding of MLP fundamentals in an academic setting. The '
-                                   'project makes no claim of large-scale deep learning or production deployment.')],
+                   'intro': ('Dans le quatrième jeu, chaque observation atteint son propre seuil. Le réseau '
+                             'conserve les poids au passage d’une observation à la suivante.',
+                             'In the fourth data set, each observation reaches its own threshold. The network '
+                             'retains the weights when moving from one observation to the next.'),
+                   'paragraphs': [('Avec les poids finaux arrondis du rapport, les trois sorties estimées sont '
+                                   'proches de 0,995 pour des cibles de 1, 0 et 1. Pour vérifier ce que le réseau a '
+                                   'retenu, il faut évaluer les trois observations avec les mêmes poids finaux, '
+                                   'sans nouvelle correction.',
+                                   'Using the rounded final weights in the report gives estimated outputs near '
+                                   '0.995 for targets of 1, 0 and 1. Checking what the network retained requires '
+                                   'evaluating all three observations with the same final weights and no further '
+                                   'updates.')],
                    'points': []}],
      'reports': ('../reports/mlp-backpropagation-report.pdf', '../reports/mlp-backpropagation-report-en.pdf'),
      'repo': 'https://github.com/KhalilEllahLAGHA/mlp-backpropagation-matlab'},
     {'slug': 'power-electronics-labs',
      'title': ('Travaux pratiques d’électronique de puissance', 'Power electronics laboratory work'),
      'eyebrow': ('06 / Conversion de puissance', '06 / Power conversion'),
-     'summary': ('Comprendre ce qu’un convertisseur fait réellement : trois TP collectifs confrontent le comportement '
-                 'attendu des redresseurs aux simulations et aux formes d’onde relevées sur banc.',
-                 'Understand what a converter actually does: three team labs compare expected rectifier behaviour with '
-                 'simulations and bench waveforms.'),
-     'scope': ('Travaux pratiques académiques · ENP · rapports d’origine', 'Academic lab work · ENP · original reports'),
-     'metrics': [('3', 'rapports de TP d’origine', 'original lab reports'),
+     'summary': ('Dans trois TP collectifs à l’ENP, nous avons comparé les tensions et les courants de redresseurs '
+                 'à diodes et à thyristors par le calcul, la simulation et des mesures sur banc.',
+                 'In three group labs at ENP, we compared voltages and currents in diode and thyristor rectifiers '
+                 'using calculations, simulations and bench measurements.'),
+     'scope': ('ENP d’Alger · 2023–2024 et 2024–2025', 'ENP Algiers · 2023–2024 and 2024–2025'),
+     'metrics': [('3', 'comptes rendus collectifs', 'group lab reports'),
                  ('AC → DC', 'conversion étudiée', 'conversion studied'),
                  ('V · A', 'tension et courant observés', 'observed voltage and current')],
      'hero_image': ('power-electronics-bridge-diodes.jpg',
                     'Schéma du redresseur triphasé à diodes tiré du compte rendu d’origine',
                     'Three-phase diode bridge diagram from the original lab report',
-                    'Un schéma étudié dans les comptes rendus originaux.',
-                    'A circuit studied in the original lab reports.'),
+                    'Sur ce pont, les deux groupes de trois diodes relient la charge aux phases de tension maximale '
+                    'et minimale.',
+                    'The two groups of three diodes connect the load to the phases with the highest and lowest '
+                    'voltages.'),
      'chapters': [{'id': 'problem',
                    'title': ('Le problème : expliquer la forme des tensions et des courants',
                              'The problem: explain voltage and current waveforms'),
@@ -947,19 +955,16 @@ PAGES = [
                              'AC-to-DC conversion can be read through a circuit, an equation and a measured waveform. '
                              'These labs bring those views together to understand gaps between ideal and real '
                              'behaviour.'),
-                   'paragraphs': [('Les séances portent sur un redresseur triphasé à diodes, un pont mixte monophasé à '
-                                   'diodes et thyristors, puis les effets du lissage et de l’empiètement de commutation. '
-                                   'Les rapports d’origine documentent les montages, grandeurs attendues et '
-                                   'observations.',
-                                   'The sessions cover a three-phase diode rectifier, a single-phase semi-controlled '
-                                   'diode/thyristor bridge, then smoothing and commutation overlap. The original reports '
-                                   'document setups, expected quantities and observations.'),
-                                  ('Ce sont des travaux pratiques académiques, menés avec les groupes indiqués dans les '
-                                   'comptes rendus. Je présente ici ce que les rapports démontrent sans attribuer à une '
-                                   'seule personne l’ensemble des mesures ou de la rédaction collective.',
-                                   'These are academic labs completed with the groups named in the reports. This page '
-                                   'explains what the reports demonstrate without attributing all measurements or group '
-                                   'writing to one person.')],
+                   'paragraphs': [('En 2023–2024, nous avons étudié le redresseur triphasé à diodes et le pont '
+                                   'mixte monophasé. En 2024–2025, nous avons examiné le lissage du courant et '
+                                   'l’empiétement pendant la commutation.',
+                                   'In 2023–2024, we studied the three-phase diode rectifier and the single-phase '
+                                   'semi-controlled bridge. In 2024–2025, we examined current smoothing and '
+                                   'commutation overlap.'),
+                                  ('Nous étions quatre pour les deux premières études et trois pour la dernière. '
+                                   'Chaque compte rendu nomme les membres du groupe et présente ses relevés.',
+                                   'Four of us worked on the two earlier studies and three on the last one. Each '
+                                   'report names the group members and presents their readings.')],
                    'points': [('Redressement',
                                'Chemin du courant dans les topologies à diodes et thyristors.',
                                'Current paths in diode and thyristor topologies.'),
@@ -971,10 +976,10 @@ PAGES = [
                                'Smoothing, ripple and commutation overlap.')]},
                   {'id': 'method',
                    'title': ('Du calcul à la forme d’onde', 'From calculation to waveform'),
-                   'intro': ('Les trois manipulations confrontent calculs et observations sur banc. Les deux premières '
-                             'ajoutent une simulation MATLAB/Simulink pour compléter la comparaison.',
-                             'All three experiments compare calculations with bench observations. The first two also use '
-                             'MATLAB/Simulink simulations for a further comparison.'),
+                   'intro': ('Pour chaque montage, nous avons identifié les composants conducteurs, calculé la '
+                             'tension moyenne et comparé les formes d’onde simulées aux relevés du banc.',
+                             'For each circuit, we identified the conducting devices, calculated the mean voltage '
+                             'and compared simulated waveforms with bench records.'),
                    'paragraphs': [('Pour le pont triphasé, le schéma de conduction explique la succession des diodes '
                                    'actives et la tension redressée. Pour le pont mixte monophasé, les thyristors '
                                    'ajoutent une variable de commande : l’angle d’amorçage change la tension moyenne et '
@@ -982,25 +987,25 @@ PAGES = [
                                    'For the three-phase bridge, conduction paths explain the active diode sequence and '
                                    'rectified voltage. In the single-phase semi-controlled bridge, thyristors add a '
                                    'control variable: firing angle changes average voltage and waveform.'),
-                                  ('La troisième étude suit l’effet d’une inductance de lissage et de la commutation non '
-                                   'instantanée. Elle relie le comportement théorique du montage aux mesures faites sur '
-                                   'le banc et à l’oscilloscope.',
-                                   'The third study examines smoothing inductance and non-instantaneous commutation. It '
-                                   'connects theoretical circuit behaviour with bench and oscilloscope measurements.')],
+                                  ('Dans l’étude du lissage, nous avons changé la position du noyau de la bobine '
+                                   'pour observer l’ondulation du courant. Nous avons ensuite examiné le transfert '
+                                   'du courant entre deux phases.',
+                                   'In the smoothing study, we moved the inductor core to observe changes in '
+                                   'current ripple. We then examined how current transfers between two phases.')],
                    'points': [('Prévoir',
                                'Déduire la tension et les séquences de conduction.',
                                'Derive voltage and conduction sequences.'),
                               ('Simuler',
-                               'Pour les deux premiers TP, reproduire le montage dans MATLAB/Simulink.',
-                               'For the first two labs, reproduce the circuit in MATLAB/Simulink.'),
+                               'Suivre les courants et les tensions dans les modèles Simulink.',
+                               'Trace currents and voltages in the Simulink models.'),
                               ('Mesurer',
                                'Comparer les formes d’onde au banc de TP.',
                                'Compare waveforms at the lab bench.')],
                    'image': ('power-electronics-lab-waveform.jpg',
                              'Forme d’onde issue des mesures du TP d’électronique de puissance',
                              'Waveform from the power-electronics laboratory report',
-                             'La mesure donne une lecture concrète des effets de conversion.',
-                             'Measurement makes conversion effects tangible.'),
+                             'Sur ce relevé, huit divisions de 2,5 ms couvrent une période du réseau à 50 Hz.',
+                             'On this trace, eight 2.5 ms divisions cover one cycle of the 50 Hz supply.'),
                    'flow': [('Lire la topologie',
                              'Read the topology',
                              'Identifier les composants qui conduisent à chaque instant.',
@@ -1011,70 +1016,74 @@ PAGES = [
                              'Connect conduction to expected average voltage and ripple.'),
                             ('Confronter',
                              'Compare',
-                             'Pour les deux premiers TP, rapprocher calcul, simulation et relevés de banc.',
-                             'For the first two labs, compare calculations, simulation and bench records.'),
+                             'Comparer les moyennes calculées aux simulations et aux mesures.',
+                             'Compare calculated averages with simulations and measurements.'),
                             ('Expliquer les écarts',
                              'Explain differences',
-                             'Examiner le lissage, les défauts et la commutation plutôt que seulement comparer deux '
-                             'courbes.',
-                             'Examine smoothing, faults and commutation rather than only comparing two traces.')]},
+                             'Examiner le rôle du lissage, des défauts de diode et de la commutation.',
+                             'Examine the effects of smoothing, diode faults and commutation.')]},
                   {'id': 'evidence',
                    'title': ('Trois comptes rendus à parcourir', 'Three reports to explore'),
-                   'intro': ('Les trois PDF publiés sont les rapports d’origine du projet. Ils sont conservés tels '
-                             'quels, avec leurs schémas, simulations, relevés et conclusions.',
-                             'The three published PDFs are the original project reports. They are preserved as they '
-                             'were, with circuits, simulations, measurements and conclusions.'),
-                   'paragraphs': [('Le premier décrit le redressement triphasé à diodes. Le deuxième traite du pont '
-                                   'mixte monophasé. Le troisième analyse lissage et empiètement anodique. Ensemble, ils '
-                                   'montrent comment passer d’une topologie de conversion à des grandeurs vérifiables.',
-                                   'The first covers three-phase diode rectification. The second studies the '
-                                   'single-phase semi-controlled bridge. The third examines smoothing and commutation '
-                                   'overlap. Together they show how to move from converter topology to checkable '
-                                   'quantities.'),
-                                  ('Les résultats restent ceux de séances pédagogiques ; ils ne constituent ni un '
-                                   'produit industriel ni une qualification d’équipement.',
-                                   'The results belong to teaching labs; they are neither an industrial product nor an '
-                                   'equipment qualification.')],
+                   'intro': ('À courant égal, le pont triphasé à six diodes fournit presque deux fois la tension '
+                             'moyenne du montage à trois diodes. Son ondulation relative est plus faible.',
+                             'At the same current, the six-diode bridge produces nearly twice the mean voltage of '
+                             'the three-diode circuit. Its relative ripple is lower.'),
+                   'paragraphs': [('Pour comparer les relevés, nous divisons la moitié de la tension crête à crête '
+                                   'par la tension moyenne. Sur le pont complet, les extrema sont 320 et 290 V pour '
+                                   'une moyenne de 310 V. Le rapport vaut donc 15/310, soit 4,84 %.',
+                                   'To compare readings, we divide half the peak-to-peak voltage by the mean '
+                                   'voltage. On the full bridge the maximum and minimum are 320 and 290 V, with a '
+                                   'mean of 310 V. The ratio is 15/310, or 4.84%.'),
+                                  ('Lors de l’essai avec deux diodes retirées, le banc indique 210 V. Le schéma '
+                                   'idéal avec deux diodes du groupe supérieur ouvertes donne 155 V à partir des '
+                                   '310 V du pont sain. Pour expliquer cet écart, il faudrait vérifier les '
+                                   'positions des diodes et la mesure de la moyenne.',
+                                   'With two diodes removed, the bench reading was 210 V. The ideal circuit with '
+                                   'two open diodes in the upper group predicts 155 V from the healthy bridge value '
+                                   'of 310 V. Explaining the gap would require checking the diode positions and the '
+                                   'mean voltage reading.')],
                    'points': [('P3 / PD3',
-                               'Dans le premier TP, environ 160 V à 3 A et 31,25 % d’ondulation en simple voie, contre '
-                               '310 V à 3 A et 4,83 % en double voie.',
-                               'In the first lab, about 160 V at 3 A with 31.25% ripple for the single-way arrangement, '
-                               'versus 310 V at 3 A with 4.83% ripple for the bridge.'),
+                               'À 3 A, le montage à trois diodes fournit 160 V avec 31,25 % d’ondulation. Le pont '
+                               'complet fournit 310 V avec 4,84 % d’ondulation.',
+                               'At 3 A, the three-diode circuit delivers 160 V with 31.25% ripple. The full bridge '
+                               'delivers 310 V with 4.84% ripple.'),
                               ('Pont mixte',
-                               'Deux thyristors et deux diodes : la tension moyenne mesurée passe d’environ 230 V à 55 V '
-                               'lorsque l’angle passe de 0,07π à 2π/3.',
-                               'Two thyristors and two diodes: measured average voltage falls from about 230 V to 55 V '
-                               'as firing angle changes from 0.07π to 2π/3.'),
+                               'Sur charge résistive, la tension moyenne mesurée passe de 230 à 55 V quand l’angle '
+                               'd’amorçage passe de 12,6° à 120°.',
+                               'With a resistive load, measured mean voltage falls from 230 to 55 V as the firing '
+                               'angle increases from 12.6° to 120°.'),
                               ('Commutation',
-                               'Dans le troisième TP, la tension moyenne en simple voie passe de 156 V à 1,5 A à 151 V à '
-                               '7 A. Ces valeurs restent celles du montage étudié.',
-                               'In the third lab, single-way mean voltage falls from 156 V at 1.5 A to 151 V at 7 A. '
-                               'These values apply to the documented setup.')],
+                               'Dans l’essai de commutation à trois diodes, la tension moyenne passe de 156 V à 1,5 '
+                               'A à 151 V à 7 A. La chute due au seul empiétement explique une partie de cet écart.',
+                               'In the three-diode commutation test, mean voltage falls from 156 V at 1.5 A to 151 '
+                               'V at 7 A. Commutation overlap accounts for part of this drop.')],
                    'image': ('power-electronics-commutation.jpg',
-                             'Tensions des ponts supérieur et inférieur mesurées à l’oscilloscope dans le troisième TP',
-                             'Oscilloscope measurements of the upper and lower bridge voltages in the third lab',
-                             'Troisième TP : visualisation des tensions des deux demi-ponts et de la commutation.',
-                             'Third lab: measured half-bridge voltages and commutation behaviour.')},
+                             'Tensions des groupes supérieur et inférieur du pont à l’oscilloscope',
+                             'Oscilloscope readings from the upper and lower diode groups',
+                             'Les deux voies montrent comment les groupes de diodes contribuent à la tension de sortie.',
+                             'The two traces show how each diode group contributes to the output voltage.')},
                   {'id': 'takeaway',
                    'title': ('Pourquoi ces TP comptent', 'Why these labs matter'),
-                   'intro': ('Ils donnent une base concrète pour lire les convertisseurs : suivre les composants qui '
-                             'conduisent, anticiper l’effet de la commande et confronter calcul, simulation et banc.',
-                             'They provide a concrete basis for reading converters: trace conducting devices, predict '
-                             'control effects and compare calculation, simulation and bench data.'),
-                   'paragraphs': [('Les liens ci-dessous pointent uniquement vers les trois rapports d’origine déjà '
-                                   'publiés.',
-                                   'The links below point only to the three original reports already published.')],
+                   'intro': ('Le suivi des diodes conductrices explique le nombre de pulsations. Les mesures '
+                             'montrent ensuite comment l’inductance de lissage et l’angle d’amorçage modifient les '
+                             'formes d’onde.',
+                             'Tracing the conducting diodes explains the pulse count. Measurements then show how '
+                             'the smoothing inductor and firing angle affect the waveforms.'),
+                   'paragraphs': [('Les comptes rendus sont classés par sujet et par année universitaire. Chacun '
+                                   'rassemble les schémas, les calculs et les observations du groupe.',
+                                   'The reports are listed by subject and academic year. Each includes the group’s '
+                                   'circuit diagrams, calculations and observations.')],
                    'points': []}],
      'reports': None,
      'extra_reports': [('../reports/tp-redressement-triphase-diodes.pdf',
-                        'Redressement triphasé à diodes',
-                        'Three-phase diode rectifier'),
+                        'Redressement triphasé à diodes · 2023–2024',
+                        'Three-phase diode rectifier · 2023–2024'),
                        ('../reports/tp-pont-mixte-monophase.pdf',
-                        'Pont mixte monophasé',
-                        'Single-phase semi-controlled bridge'),
+                        'Pont mixte monophasé · 2023–2024',
+                        'Single-phase semi-controlled bridge · 2023–2024'),
                        ('../reports/tp-redressement-lissage-commutation.pdf',
-                        'Lissage et commutation',
-                        'Smoothing and commutation')],
+                        'Lissage et commutation · 2024–2025',
+                        'Smoothing and commutation · 2024–2025')],
      'repo': None},
 ]
 
@@ -1455,18 +1464,8 @@ def winding_multiphase_study():
         '<aside class="winding-study-finding"><h3>'
         + translated(('Cinq phases électriques et un bobinage à huit pôles', 'Five electrical phases and an eight-pole winding'))
         + '</h3><p>' + translated((
-            'Avec 8 pôles et 45 encoches, le pas polaire vaut 5,625 encoches. Le pas de bobine '
-            'retenu est de 5 encoches, soit 160° électriques. Le facteur de pas vaut environ '
-            '0,98481 et le facteur de bobinage du fondamental utile environ 0,96888. '
-            'Les cinq courants, décalés de 72°, contribuent donc à une composante utile à '
-            'huit pôles fortement couplée au bobinage. Les formes locales restent modulées '
-            'par les encoches et les autres ordres spatiaux.',
-            'With 8 poles and 45 slots, the pole pitch is 5.625 slots. The selected coil '
-            'span is 5 slots, or 160° electrical. The pitch factor is about 0.98481 and '
-            'the useful fundamental winding factor about 0.96888. The five currents, '
-            'separated by 72°, therefore contribute to a useful eight-pole component '
-            'strongly coupled to the winding. Slots and other spatial orders still '
-            'modulate the local field shapes.'
+            'Avec 8 pôles et 45 encoches, le pas polaire vaut 5,625 encoches. Le pas de bobine retenu est de 5 encoches, soit 160° électriques. Le facteur de pas vaut environ 0,98481 et le facteur de bobinage du fondamental utile environ 0,96888. Les cinq courants, décalés de 72°, contribuent donc à une composante utile à huit pôles fortement couplée au bobinage. À 90° électriques, la composante radiale de l’induction dans l’entrefer atteint 0,944865 T à l’ordre spatial 4 et 0,117748 T à l’ordre 1. Cette dernière composante représente 12,46 % de l’amplitude utile.',
+            'With 8 poles and 45 slots, the pole pitch is 5.625 slots. The selected coil span is 5 slots, or 160° electrical. The pitch factor is about 0.98481 and the useful fundamental winding factor about 0.96888. The five currents, separated by 72°, therefore contribute to a useful eight-pole component strongly coupled to the winding. At 90 electrical degrees, radial flux density in the air gap has an amplitude of 0.944865 T at spatial order 4 and 0.117748 T at order 1. The latter is 12.46% of the working component.'
         )) + '</p><p>' + translated((
             'La qualité du champ s’étudie en distinguant le fondamental utile des '
             'composantes parasites. Leur incidence sur les pertes ou les ondulations de '
@@ -1481,12 +1480,8 @@ def winding_multiphase_study():
         )) + '</p></aside>'
     )
     note = '<p class="winding-video-note">' + translated((
-        'Animations sans son, ralenties pour la lecture, sur un cycle électrique de 360°. '
-        'La légende de densité reste fixe dans chaque vidéo ; vérifier son échelle avant '
-        'de comparer les couleurs entre cas.',
-        'Silent animations, slowed for inspection, covering a 360° electrical cycle. '
-        'The density legend stays fixed within each video; check its scale before '
-        'comparing colours between cases.'
+        'Chaque vidéo de cette page montre un cycle électrique de 360° en 12 s, soit 360 images à 30 images/s, sans son. La même couleur peut représenter des valeurs différentes d’une vidéo à l’autre. Consultez l’échelle de chaque figure.',
+        'Each silent video on this page shows one 360° electrical cycle in 12 s, with 360 frames at 30 fps. The colour scale stays fixed within each video. Check both scales before comparing colours.'
     )) + '</p>'
     return '<div class="winding-multiphase-study" id="flux-videos">' + table + default + five_phase + finding + note + '</div>'
 
@@ -1584,11 +1579,11 @@ def render(page, next_page):
 <html lang="fr" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>{clean(title_fr)} — Lagha Khalil</title>
+  <title>{clean(title_fr)} — Khalil Portfolio</title>
   <meta name="description" content="{clean(page['summary'][0])}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="article"><meta property="og:url" content="{canonical}">
-  <meta property="og:title" content="{clean(title_fr)} — Lagha Khalil">
+  <meta property="og:title" content="{clean(title_fr)} — Khalil Portfolio">
   <meta property="og:description" content="{clean(page['summary'][0])}">
   <meta property="og:image" content="{clean(hero_image)}">
   <meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
@@ -1604,7 +1599,7 @@ def render(page, next_page):
   <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">{translated(('Aller au contenu','Skip to content'))}</a>
   <header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="../index.html#projets"><span class="mark" aria-hidden="true">KL</span><span>{translated(('Lagha Khalil','Khalil Lagha'))}</span></a>
+    <a class="brand" href="../index.html#projets"><span class="mark" aria-hidden="true">KL</span><span>Khalil Portfolio</span></a>
     <span class="topbar-title">{translated(('Carnet de projet','Project story'))}</span>
     <div class="top-actions"><button type="button" class="icon-btn motion-button" data-motion-button aria-label="Suspendre les animations" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause-bars" d="M8 5V19M16 5V19"/><path class="play-icon" d="M7 4L20 12L7 20Z"/></svg></button><button class="icon-btn lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="icon-btn theme-toggle" type="button" aria-label="Passer au thème clair" aria-pressed="true">◐</button></div>
   </div></header>
@@ -1625,7 +1620,7 @@ def render(page, next_page):
     </div>
     <section class="next"><div class="container next-inner"><div><p class="next-kicker">{translated(('Projet suivant','Next project'))}</p><h2>{translated_label(next_page['title'])}</h2></div><a class="button primary" href="{next_link}">{translated(('Continuer →','Continue →'))}</a></div></section>
   </main>
-  <footer class="footer"><div class="container footer-inner"><span>{translated(('Lagha Khalil · Portfolio CSEE','Khalil Lagha · CSEE portfolio'))}</span><a href="../index.html#projets">{translated(('Tous les projets ↑','All projects ↑'))}</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><span>Khalil Portfolio</span><a href="../index.html#projets">{translated(('Tous les projets ↑','All projects ↑'))}</a></div></footer>
 </body></html>
 '''
 

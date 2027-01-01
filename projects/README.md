@@ -1,8 +1,7 @@
 # Project case studies
 
-Ten standalone project pages extend the existing portfolio. Each page contains
-French and English content, a visual introduction, four reading chapters,
-documented results, source links, and navigation to the next project.
+Khalil Portfolio contains ten bilingual project pages with technical explanations,
+illustrations and links to supporting files where available.
 
 ## Pages
 
@@ -57,9 +56,10 @@ follows the 2–2–1 architecture in `datass.m`.
 The winding cover uses the linear field solver with the five-phase, 45-slot,
 8-pole, span-5 report case at 90 electrical degrees. The Animation view plays the
 existing scientific export of that case. The six-diode diagram pairs with the
-original full-bridge scope capture `manip3_p06_0.jpg` in the three-phase
-rectifier report. The PEMFC workflow uses the internship report’s cell selection
-and chronological fit/test split. Full-size figures open from the case pages.
+archived oscilloscope capture `manip3_p06_0.jpg` in the three-phase
+rectifier report. The PEMFC page includes a simulated stack-current control diagram
+and a photograph of the test bench. The text describes a chronological comparison
+within one experiment. Full-size figures open from the case pages.
 
 The third power-electronics experiment documents theory and bench measurements;
 the MATLAB/Simulink work belongs to the first two experiments. The winding tool

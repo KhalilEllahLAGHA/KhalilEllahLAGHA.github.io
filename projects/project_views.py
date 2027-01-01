@@ -31,15 +31,15 @@ VIEWS = {
     ],
     "dc-motor-cascade-control": [
         View("dc-feedback-loops.svg", ("Cascade", "Cascade"), ("Le PI de vitesse fixe la consigne de courant. Le PID de courant commande le pont à thyristors.", "The speed PI sets the current reference. The current PID controls the thyristor bridge."), "sage"),
-        View("dc-motor-response.png", ("Réponse", "Response"), ("Réponses normalisées des boucles de courant et de vitesse du modèle moyen.", "Normalised current- and speed-loop responses from the averaged model.")),
+        View("dc-motor-response.png", ("Réponse", "Response"), ("Réponses normalisées des deux boucles idéales sous Python.", "Normalised responses of the two ideal loops in Python.")),
     ],
     "mlp-backpropagation": [
-        View("mlp-weight-flow.svg", ("Architecture", "Architecture"), ("Deux entrées, deux neurones cachés et une sortie. Le gradient sert à corriger les poids.", "Two inputs, two hidden neurons and one output. The gradient updates the weights."), "plum"),
+        View("mlp-weight-flow.svg", ("Architecture", "Architecture"), ("Pour les trois observations successives, deux entrées alimentent deux neurones cachés et une sortie.", "In the three-observation sequence, two inputs feed two hidden neurons and one output."), "plum"),
         View("mlp-sequential-training.png", ("Apprentissage", "Training"), ("Évolution de l’erreur lors de l’apprentissage successif des trois exemples.", "Error over successive training on the three examples.")),
     ],
     "power-electronics-labs": [
         View("diode-bridge.svg", ("Circuit", "Circuit"), ("Un pont triphasé à six diodes alimente une charge résistive.", "A three-phase six-diode bridge supplies a resistive load."), "sage"),
-        View("rectifier-scope.webp", ("Oscilloscope", "Oscilloscope"), ("Tension redressée du pont complet, relevée à l’oscilloscope pendant le TP.", "Full-bridge rectified voltage recorded on the oscilloscope during the lab."), "navy"),
+        View("rectifier-scope.webp", ("Oscilloscope", "Oscilloscope"), ("Oscillogramme du TP. Six pulsations sont visibles sur 20 ms.", "Laboratory oscilloscope trace showing six pulses over 20 ms."), "navy"),
     ],
     "pemfc-internship": [
         View("pemfc-current-fr.svg", ("Commande", "Control"), ("Commande PI du courant de la pile par convertisseur boost, en simulation.", "Simulated PI control of fuel cell stack current through a boost converter."), "navy"),

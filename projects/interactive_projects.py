@@ -11,9 +11,9 @@ def labelled(x,y,fr,en):
     return f'<g transform="translate({x} {y})">{words(fr,en)}</g>'
 
 def single_line():
-    # Nominal bus voltages are 20 kV (1-4) and 410 V (5-13).
+    # TR1 and TR2 supply 410 V at no load on their nominal tap. TR3 feeds the offices.
     nodes={1:(43,146),2:(119,146),3:(192,73),4:(192,217),5:(315,73),6:(315,217),
-           7:(413,217),8:(430,33),9:(430,113),10:(504,150),11:(504,217),12:(413,290),13:(586,217)}
+           7:(413,217),8:(430,33),9:(430,113),10:(490,150),11:(490,217),12:(413,290),13:(586,217)}
     lines=[(1,2),(2,3),(2,4),(3,5),(4,6),(5,8),(5,9),(6,7),(6,12),(7,10),(7,11),(11,13)]
     branches={'ups':[1,2,4,6,12],'motor':[1,2,3,5,8],'office':[1,2,4,6,7,11,13]}
     def attrs(n,m=None):
@@ -24,27 +24,27 @@ def single_line():
         x,y=nodes[a];u,v=nodes[b];turn=f'H{(x+u)//2} V{v} ' if v!=y else ''
         d=f'M{x} {y} {turn}H{u}'
         wires.append(f'<g class="grid-leg {attrs(a,b)}" data-line="{a}-{b}"><path class="cable" d="{d}"/><path class="charge" d="{d}"/></g>')
-    transformers=''.join(f'<g class="grid-xfmr {attrs(n)}" transform="translate(253 {y})"><circle cx="-8" r="13"/><circle cx="8" r="13"/></g>' for n,y in [(3,73),(4,217)])
+    transformers=''.join(f'<g class="grid-xfmr {attrs(n)}" transform="translate({x} {y})"><circle cx="-8" r="13"/><circle cx="8" r="13"/></g>' for n,x,y in [(3,253,73),(4,253,217),(11,538,217)])
     buses=''.join(f'<g class="grid-node {attrs(i)}" transform="translate({x} {y})" data-bus="{i}"><circle r="16"/><text y="6">{i}</text></g>' for i,(x,y) in nodes.items())
     buttons=''.join(f'<button type="button" data-route="{key}" aria-pressed="{str(key=="ups").lower()}">{pair(fr,en)}</button>' for key,fr,en in [('ups','ASI','UPS'),('motor','Moteur','Motor'),('office','Bureaux','Offices')])
     return f'''<div class="interactive-diagram grid-study" data-active="ups">
-    <div class="diagram-head"><span>{pair("Schéma unifilaire", "Single-line diagram")}</span><span class="voltage">20 kV <span aria-hidden="true">→</span> 410 V</span></div>
-    <svg class="grid-svg" role="img" aria-labelledby="net-label net-context" viewBox="0 0 628 330">
+    <div class="diagram-head"><span>{pair("Schéma unifilaire", "Single-line diagram")}</span><span class="voltage">20 kV <span aria-hidden="true">→</span> 410 V {pair("à vide", "at no load")}</span></div>
+    <svg class="grid-svg" role="img" aria-label="Réseau radial à 13 nœuds. TR1 dessert les moteurs aux nœuds 8 et 9. TR2 alimente le variateur en 10, l’ASI en 12 et, par TR3, les bureaux en 13." data-label-fr="Réseau radial à 13 nœuds. TR1 dessert les moteurs aux nœuds 8 et 9. TR2 alimente le variateur en 10, l’ASI en 12 et, par TR3, les bureaux en 13." data-label-en="13-bus radial grid. TR1 feeds the motors at buses 8 and 9. TR2 supplies the drive at 10, the UPS at 12 and the offices at 13 via TR3." viewBox="0 0 628 330">
       <title id="net-label" data-fr-label="Réseau radial à 13 nœuds" data-en-label="13-bus radial grid">Réseau radial à 13 nœuds / 13-bus radial grid</title>
-      <desc id="net-context">Réseau industriel à deux transformateurs. Industrial network with two transformers.</desc>
+      <desc id="net-context">Réseau radial à 13 nœuds. TR1 dessert les moteurs aux nœuds 8 et 9. TR2 alimente le variateur en 10, l’ASI en 12 et, par TR3, les bureaux en 13. 13-bus radial grid. TR1 feeds the motors at buses 8 and 9. TR2 supplies the drive at 10, the UPS at 12 and the offices at 13 via TR3.</desc>
       {''.join(wires)}{transformers}{buses}
       <g class="circuit-labels">
         {labelled(43,190,'Source','Source')}{labelled(253,45,'TR1','TR1')}{labelled(253,254,'TR2','TR2')}
         {labelled(506,39,'Moteur 1','Motor 1')}{labelled(506,119,'Moteur 2','Motor 2')}
-        {labelled(561,185,'Bureaux','Offices')}{labelled(463,296,'ASI','UPS')}
+        {labelled(565,156,'Variateur','Drive')}{labelled(538,254,'TR3','TR3')}{labelled(573,187,'Bureaux','Offices')}{labelled(463,296,'ASI','UPS')}
       </g>
     </svg>
     <div class="line-tools" hidden><div class="route-switch" role="group" aria-label="Départ à suivre" data-label-fr="Départ à suivre" data-label-en="Select a feeder">{buttons}</div>
     <div class="route-label" aria-live="polite" aria-atomic="true"><span>{pair('Nœud','Bus')}</span> <b>12</b></div></div>
     <div class="route-note">
-      <p data-result="ups">{pair("Au nœud 12, le redresseur de l’ASI alimente le bus continu du centre de données.", "At bus 12, the UPS rectifier feeds the data centre’s DC bus.")}</p>
+      <p data-result="ups">{pair("Au nœud 12, l’ASI de 60 kVA alimente une charge de 50 kW sur le bus continu de 540 V.", "At bus 12, the 60 kVA UPS supplies a 50 kW load on the 540 V DC bus.")}</p>
       <p data-result="motor" hidden>{pair("Le moteur du nœud 8 est alimenté par TR1. Il partage avec le second moteur le départ amont jusqu’au nœud 5.", "Transformer TR1 supplies the motor at bus 8. Both motors share the same feeder up to bus 5.")}</p>
-      <p data-result="office" hidden>{pair("Le départ des bureaux passe par TR2 et les nœuds 7 et 11 avant d’atteindre le nœud 13.", "The office feeder runs through TR2 and buses 7 and 11 before reaching bus 13.")}</p>
+      <p data-result="office" hidden>{pair("Après TR2, le départ des bureaux passe par les nœuds 7 et 11. TR3 (100 kVA) alimente le nœud 13.", "After TR2, the office feeder runs through buses 7 and 11. TR3 (100 kVA) supplies bus 13.")}</p>
     </div></div>'''
 
 def ladder():
@@ -58,13 +58,13 @@ def ladder():
       <g class="circuit-labels">{labelled(133,58,'Arrêt','Stop')}{labelled(297,58,'Marche','Start')}{labelled(297,175,'Maintien','Hold')}{labelled(491,58,'Sortie','Output')}</g>
     </svg>
     <div class="line-tools" hidden>
-      <div class="route-switch" role="group" aria-label="Simulation du cycle" data-label-fr="Simulation du cycle" data-label-en="Simulate the cycle">
+      <div class="route-switch" role="group" aria-label="Commandes du schéma de principe" data-label-fr="Commandes du schéma de principe" data-label-en="Controls for the illustrative diagram">
         <button type="button" data-run="true">{pair('Marche','Start')}</button>
         <button type="button" data-run="false">{pair('Arrêt','Stop')}</button>
       </div>
       <span class="ladder-indicator" role="status"><span data-state="false">{pair('À l’arrêt','Stopped')}</span><span data-state="true" hidden>{pair('En marche','Running')}</span></span>
     </div>
-    <div class="route-note"><p>{pair('Démonstration simplifiée du maintien de la sortie après une impulsion de marche.', 'A simplified demonstration of how the output stays on after a start pulse.')}</p></div>
+    <div class="route-note"><p>{pair('Le voyant représente l’état mémorisé de la sortie. Les boutons illustrent le principe de l’auto-maintien.', 'The indicator shows the stored output state. The buttons illustrate the principle of a holding circuit.')}</p></div>
     </div>'''
 
 def chapter(key,fr,en,text,english,*extra):
@@ -73,27 +73,27 @@ def chapter(key,fr,en,text,english,*extra):
 GRID = {
     'slug':'industrial-network-ups','interactive':'grid',
     'title':('Réseau industriel et alimentation sans interruption','Industrial power network and UPS'),
-    'eyebrow':('M2 CSEE · Projet en cours','M2 CSEE · In progress'),
+    'eyebrow':('M2 CSEE · Projet d’équipe','M2 CSEE · Team project'),
     'scope':('Université Grenoble Alpes · MATPOWER · Modèles dq','Université Grenoble Alpes · MATPOWER · dq models'),
-    'summary':('Comment dimensionner un réseau industriel et alimenter un centre de données à partir de ce réseau ? J’étudie la distribution électrique et le redresseur de l’alimentation sans interruption (ASI) dans un même projet.', 'How do you size an industrial network and supply a data centre from it? I am studying the distribution network and the uninterruptible power supply (UPS) rectifier as parts of the same project.'),
-    'metrics':[('13','nœuds du réseau radial','buses in the radial network'),('50 kW','puissance de l’ASI étudiée','UPS rating under study'),('540 V','consigne du bus continu','DC bus reference')],
+    'summary':('Comment réduire les pertes du réseau et maintenir la tension du centre de données quand sa charge augmente ? En équipe, nous avons étudié les câbles, les transformateurs et le redresseur de l’alimentation sans interruption (ASI).', 'How can we reduce network losses and keep the data centre voltage stable as its load increases? We assessed the network cables and transformers, then studied how the uninterruptible power supply (UPS) rectifier responds to load changes.'),
+    'metrics':[('13','nœuds du réseau radial','buses in the radial network'),('50 kW','puissance de la charge continue','DC load power'),('540 V','consigne du bus continu','DC bus reference')],
     'chapters':[
      chapter('problem','Du poste source aux récepteurs','From the source to the loads',
-       'Les moteurs, les bureaux et le centre de données partagent une partie des câbles et des transformateurs. Un choix de section se répercute sur les pertes et les tensions en aval.',
-       'The motors, offices and data centre share feeders and transformers. Cable sizing affects losses and the voltage available downstream.',
-       ('Le schéma permet de suivre le chemin de chaque charge depuis le poste source. Le nœud 12 relie le réseau à l’ASI du centre de données.','Select a load on the diagram to trace its path from the source. Bus 12 connects the network to the data centre UPS.')),
+       'TR1 alimente deux moteurs. Deux départs de 500 m partent de TR2. Le premier dessert le variateur et les bureaux. Le second alimente l’ASI.',
+       'TR1 supplies two motors. Two 500 m feeders leave TR2. One serves the variable-speed drive and the offices. The other supplies the UPS.',
+       ('À vide, TR1 et TR2 délivrent 410 V pour leur rapport nominal. À pleine charge, la tension entre phases au nœud 12 passe de 356,32 V dans le réseau initial à 396,41 V dans la variante économique.','At the nominal tap, TR1 and TR2 each deliver 410 V at no load. At full load, the line-to-line voltage at bus 12 rises from 356.32 V in the original network to 396.41 V in the lower-cost design.')),
      chapter('method','Comparer les variantes du réseau','Comparing network options',
-       'J’ai utilisé MATPOWER pour comparer les sections de câbles basse tension, la puissance des transformateurs et l’emplacement des batteries de condensateurs.',
-       'I used MATPOWER to compare low-voltage cable sizes, transformer ratings and capacitor bank locations.',
-       ('À pleine charge, la variante économique réduit les pertes simulées de 9,2 kW par rapport au réseau initial. Le chiffrage suppose que le câble cuivre de 95 mm² peut être réutilisé.','At full load, the lower-cost option reduces simulated losses by 9.2 kW relative to the original network. The cost estimate assumes the existing 95 mm² copper cable can be reused.')),
+       'Avec MATPOWER, nous avons comparé les sections des câbles basse tension, la puissance des transformateurs et l’emplacement des batteries de condensateurs.',
+       'We used MATPOWER to compare low-voltage cable sizes, transformer ratings and capacitor bank locations.',
+       ('À pleine charge sous 20 kV, avec les résistances des câbles basse tension calculées à 90 °C, les pertes simulées passent de 31,17 à 21,97 kW. Le gain atteint 9,2 kW. Le coût estimé suppose le réemploi du câble en cuivre de 95 mm².','At full load with a 20 kV supply and low-voltage cable resistances evaluated at 90 °C, simulated losses fall from 31.17 to 21.97 kW, a reduction of 9.2 kW. The estimate assumes we can reuse the existing 95 mm² copper cable.')),
      chapter('evidence','Étudier la réponse du redresseur','Studying the rectifier response',
-       'Pour le redresseur triphasé de l’ASI, j’ai comparé un modèle commuté à un modèle moyen en repère dq. J’ai ensuite étudié la réponse du bus continu à un échelon de courant de 10 A.',
-       'I compared a switching model of the three-phase rectifier with an averaged dq model. I then studied how the DC bus responded to a 10 A current step.',
-       ('En simulation, la tension moyennée revient dans la bande de ±1 V autour de la consigne en 46,92 ms avec le réglage PI révisé, contre 82,56 ms avec le réglage initial.','In simulation, the averaged voltage returns to within ±1 V of the reference in 46.92 ms with the revised PI settings, compared with 82.56 ms initially.')),
+       'Pour étudier le redresseur de l’ASI séparément, nous avons comparé un modèle commuté à un modèle moyen en repère dq. Sur le modèle commuté, nous avons augmenté le courant de charge de 10 A avec un pas de simulation de 5 µs.',
+       'We studied the UPS rectifier in isolation by comparing a switching model with an averaged dq model. We applied a +10 A load step to the switching model using a 5 µs simulation time step.',
+       ('Avec le second réglage du correcteur proportionnel-intégral (PI 2), la tension moyenne revient à moins de 1 V de sa valeur initiale et y reste après 46,92 ms, contre 82,56 ms avec le PI 1.','With the revised proportional–integral settings (PI 2), the average voltage returns to within 1 V of its initial value and stays there after 46.92 ms, compared with 82.56 ms for PI 1.')),
      chapter('takeaway','Séparer la moyenne des pointes','Distinguishing averages from peaks',
-       'L’écart instantané dépasse encore 27 V. La rapidité du retour de la tension moyenne ne suffit donc pas pour conclure sur les pointes de tension.',
-       'The instantaneous deviation still exceeds 27 V. The recovery time of the average voltage alone cannot establish whether the voltage peaks are acceptable.',
-       ('Le projet est en cours. Ces résultats proviennent des simulations et restent à confronter à un essai indépendant.','The project is ongoing. These simulation results still need to be checked against an independent test.'))
+       'Sur le réseau complet à pleine charge, le filtre passif réaccordé ramène la distorsion harmonique du courant à 3,40 % au variateur et à 2,63 % sur le départ de l’ASI. À mi-charge, avec les câbles à 90 °C, le taux sur ce départ atteint 3,86 % et le facteur de puissance tombe à 0,819.',
+       'In the full network at rated load, retuning the passive filter brings total current harmonic distortion down to 3.40% at the drive and 2.63% on the UPS feeder. At half load with the cables at 90 °C, the UPS feeder reaches 3.86% and its power factor drops to 0.819.',
+       ('À pleine charge, avec le PI 2 et 500 µF, un échelon de +10 A écarte la tension moyenne de 23,53 V de sa valeur initiale. L’écart instantané à la consigne de 540 V atteint 59,29 V. Seule la moyenne respecte la limite de 27 V. À mi-charge, même la moyenne dépasse cette limite. Ces simulations restent à vérifier par un essai indépendant.','At full load with PI 2 and a 500 µF capacitor, a +10 A step moves the average voltage 23.53 V from its initial value. The instantaneous voltage deviates by 59.29 V from the 540 V target. Only the average meets the 27 V limit. At half load, even the average exceeds it. These simulations still need independent testing.'))
     ]
 }
 PLC = {
@@ -114,8 +114,8 @@ PLC = {
        'Appuyez sur Marche et observez le voyant de sortie. Appuyez sur Arrêt pour interrompre le maintien. Une nouvelle impulsion de marche relance le cycle.',
        'Press Start and watch the output indicator. Stop breaks the holding circuit. Another start pulse begins a new cycle.'),
      chapter('takeaway','Rôle de l’interface','The role of the interface',
-       'L’interface rend l’état de la sortie visible pendant la simulation. La démonstration de cette page reprend le principe du cycle sous une forme simplifiée.',
-       'The interface shows the output state during simulation. The demonstration on this page is a simplified illustration of the cycle.')]
+       'Mon exercice sous STEP 7 associait un programme Ladder à une interface de supervision simulée. Sur cette page, les boutons commandent directement le voyant pour illustrer les deux états de la sortie.',
+       'My STEP 7 exercise paired ladder logic with a simulated operator interface. On this page, the buttons switch the indicator directly to illustrate the two output states.')]
 }
 
 
@@ -165,8 +165,8 @@ def lift_braking():
       </div>
     </div>
     <div class="route-note" aria-live="polite" aria-atomic="true">
-      <p data-effect="recovery">{pair("La machine fonctionne en génératrice. Le convertisseur renvoie l’énergie vers une source réversible.", "The motor acts as a generator. The converter returns energy to a supply that can absorb it.")}</p>
-      <p data-effect="resistor" hidden>{pair("La source est isolée. La résistance de freinage dissipe l’énergie fournie par la machine sous forme de chaleur.", "The supply is disconnected. The braking resistor dissipates the energy from the machine as heat.")}</p>
+      <p data-effect="recovery">{pair("En descente, la machine fonctionne en génératrice. Le convertisseur renvoie une partie de l’énergie à la source réversible.", "On descent, the motor acts as a generator. The converter returns part of the energy to the reversible supply.")}</p>
+      <p data-effect="resistor" hidden>{pair("En descente, le contacteur isole la source. La résistance de freinage dissipe l’énergie fournie par la machine.", "On descent, the contactor disconnects the supply. The braking resistor dissipates the electrical energy delivered by the motor.")}</p>
     </div></div>'''
 
 
@@ -189,7 +189,7 @@ LIFT = {
      chapter('evidence','Des commutations à la température de jonction','From switching events to junction temperature',
        'Je distingue les pertes par conduction des pertes de commutation du transistor et de la diode. Un modèle thermique relie ensuite la puce, le boîtier, le dissipateur et l’air ambiant pour suivre la température pendant le cycle.',
        'I separate conduction and switching losses in the transistor and diode. A thermal model then connects the chip, package, heat sink and ambient air to track junction temperature over the lift cycle.',
-       ('Dans les conditions de l’étude, les calculs conduisent à retenir 15,3 kHz pour le montage à récupération et 92,4 kHz pour le montage à résistance. Les composants et les trajets de courant diffèrent entre les deux circuits.', 'Under the study assumptions, the selected switching frequencies are 15.3 kHz for the regenerative design and 92.4 kHz for the resistive design. The two circuits use different components and current paths.')),
+       ('Pour le convertisseur à récupération, nous avons retenu une fréquence de découpage de 15,3 kHz. Dans la variante rhéostatique, l’élévateur fonctionne à 92,4 kHz en montée. À la descente, la machine débite dans une résistance de 101,54 Ω.', 'We selected a switching frequency of 15.3 kHz for the regenerative converter. In the resistive design, the boost converter switches at 92.4 kHz on ascent. On descent, the motor feeds a 101.54 Ω braking resistor.')),
      chapter('takeaway','Lire les perturbations conduites','Interpreting conducted interference',
        'Je compare les spectres en modes commun et différentiel au port continu du convertisseur. Quand la fréquence de découpage change, une harmonique peut entrer dans la bande observée et devenir la raie dominante.',
        'I compare common-mode and differential-mode spectra at the DC port. Changing the switching frequency can move a harmonic into the observed band and make it the largest spectral peak.',

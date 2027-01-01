@@ -1,4 +1,4 @@
-/* Lagha Khalil — Portfolio · vanilla JS
+/* Khalil Portfolio · vanilla JS
    i18n FR/EN · theme toggle · mobile nav · scroll reveal · scrollspy */
 (function () {
   'use strict';
@@ -14,8 +14,8 @@
   /* ==================== i18n ==================== */
 
   var TITLES = {
-    fr: 'Lagha Khalil | Électrotechnique et systèmes d’énergie électrique',
-    en: 'Khalil Lagha | Electrical engineering and power systems'
+    fr: 'Khalil Portfolio | Électrotechnique et systèmes d’énergie électrique',
+    en: 'Khalil Portfolio | Electrical engineering and power systems'
   };
   /* Per-page overrides: a page may define
      window.PAGE_TITLES / PAGE_EN / PAGE_CV before this script loads. */
@@ -25,7 +25,7 @@
     'm1.grade': '15.43',
     'pemfc.meta': 'GIPSA-lab · Research internship',
     'pemfc.h': 'PEM fuel cell modelling and control',
-    'pemfc.p': 'I compared the model with measured cell voltages and simulated PI control of the stack current through a boost converter.',
+    'pemfc.p': 'I studied cell voltages in a PEM fuel cell stack and simulated PI control of the stack current through a boost converter.',
     'pemfc.metric': '10 cells',
     'pemfc.metric.label': 'PEM fuel cell stack',
     'pemfc.report': 'Internship report',
@@ -43,7 +43,7 @@
     'p2.metric': 'Winding → flux',
     'p1.metric.label': 'buses in the test networks',
     'p1.metric': '3–118',
-    'p3.metric.label': 'settling time in simulation',
+    'p3.metric.label': 'settling within ±10 rpm',
     'p3.metric': '52–95 ms',
     'p3.meta': 'Python · MATLAB / Simulink',
     'proj.additional': 'Industrial automation',
@@ -55,7 +55,7 @@
     'proj.kind.application': 'Application',
     'proj.kind.simulation': 'Simulation',
     'proj.report': 'PDF report',
-    'proj.intro': 'Seven projects exploring energy conversion, machines, power grids and AI. Open a project to follow the method, the results and their limits.',
+    'proj.intro': 'Ten projects exploring energy conversion, machines, power grids and AI. Open a project to follow the method, the results and their limits.',
     'focus.field': 'Electrical engineering and power systems',
     'focus.intro': 'My work focuses on power electronics, electrical grids and motor control.',
     'focus.projects': 'Selected projects',
@@ -100,7 +100,7 @@
     'e4.h': 'Baccalauréat in Mathematics', 'e4.p': 'Highest honours (mention Très Bien) — 16,93/20.',
     'exp.title': 'Experience',
     'x1.date': 'April – July 2026', 'x1.role': 'Research intern in modelling and control',
-    'x1.p1': 'I modelled a ten-cell PEM fuel cell stack in MATLAB and Simulink and compared the predicted cell voltages with experimental measurements.',
+    'x1.p1': 'I modelled a ten-cell PEM fuel cell stack in MATLAB and Simulink. I also compared an empirical model with voltages measured on seven cells during one experiment.',
     'x1.p2': 'I implemented a PI controller in simulation to regulate stack current through a boost converter.',
     'x2.date': 'July – August 2025', 'x2.role': 'Industrial placement',
     'x2.p1': 'I wrote technical summaries on directional drilling and completed the NEST and SIPP safety courses.',
@@ -131,7 +131,7 @@
     'p6.p': 'The speed loop sets the current reference. The inner loop adjusts the firing angle of the thyristor bridge.',
     'p6.r1': 'Project report',
     'p6.t1': 'DC motor',
-    'p4.h': 'Siemens Step7 automation', 'p4.p': 'HMI and Ladder program for a machine start/stop cycle, in simulation.',
+    'p4.h': 'Siemens STEP 7 automation', 'p4.p': 'HMI and Ladder program for a machine start/stop cycle, in simulation.',
     'p7.meta': 'ENP · Collaborative labs',
     'p7.h': 'Rectification and filtering on the bench',
     'p7.p': 'I compared oscilloscope traces with simulated rectifier waveforms and studied current smoothing.',
@@ -162,7 +162,7 @@
     'sk.d8': 'AI — foundations & laboratory work',
     'sk.sw': 'Software', 'sk.lc': 'Languages & certification',
     'sk.fr': 'French', 'sk.en': 'English', 'sk.ar': 'Arabic', 'sk.arlvl': 'native',
-    'sk.cert': 'Certification: SLB NEST & SIPP Level 2 — 07/2025, HSE.',
+    'sk.cert': 'SLB · NEST & SIPP L2 · July 2025',
     'sk.soft': 'Soft skills',
     'sk.soft1': 'Fast learner',
     'sk.soft2': 'Teamwork',
@@ -189,7 +189,7 @@
     designFr: 'cv/CV_Lagha_Khalil_Genie_Electrique_Detaille_FR.pdf?v=922246dc8a26', designEn: 'cv/CV_Khalil_Lagha_Electrical_Engineering_Detailed_EN.pdf?v=47d2ba1609ac'
   }, window.PAGE_CV || {});
 
-  var EN_ARIA = { 'aria.nav': 'Main navigation', 'aria.menu': 'Menu', 'aria.chips': 'Areas of interest', 'aria.scroll': 'Scroll to About', 'aria.top': 'Back to top', 'aria.brand': 'Khalil Lagha — home', 'aria.profile': 'Profile at a glance', 'aria.filters': 'Filter projects' };
+  var EN_ARIA = { 'aria.nav': 'Main navigation', 'aria.menu': 'Menu', 'aria.chips': 'Areas of interest', 'aria.scroll': 'Scroll to About', 'aria.top': 'Back to top', 'aria.brand': 'Khalil Portfolio — home', 'aria.profile': 'Profile at a glance', 'aria.filters': 'Filter projects' };
 
   /* Capture French strings from the DOM so we can switch back. */
   var FR = {}, FR_ARIA = {};
@@ -363,6 +363,7 @@
 
   var progress = d.querySelector('.scroll-progress span');
   var toTop = d.querySelector('.to-top');
+  var shelf = d.querySelector('.report-shelf');
   var ticking = false;
 
   function onScroll() {
@@ -373,11 +374,17 @@
       var max = doc.scrollHeight - doc.clientHeight;
       var y = window.scrollY || doc.scrollTop || 0;
       if (progress) { progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')'; }
-      if (toTop) { toTop.classList.toggle('show', y > 600); }
+      if (toTop) {
+        var shelfBox = shelf && shelf.open ? shelf.getBoundingClientRect() : null;
+        var overlaps = shelfBox && shelfBox.right > doc.clientWidth - 68 && shelfBox.top < doc.clientHeight - 14 && shelfBox.bottom > doc.clientHeight - 74;
+        toTop.classList.toggle('show', y > 600 && !overlaps);
+      }
       ticking = false;
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (shelf) { shelf.addEventListener('toggle', onScroll); }
+  window.addEventListener('resize', onScroll, {passive:true});
   onScroll();
 
   /* Menu and disclosure controls work with keyboard, touch and pointer. */

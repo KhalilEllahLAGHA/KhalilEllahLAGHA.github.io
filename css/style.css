@@ -1,5 +1,5 @@
 /* =====================================================
-   Khalil LAGHA — Portfolio · vanilla CSS, no framework
+   Khalil Portfolio · vanilla CSS, no framework
    Dark (default) + light theme · amber accent
    ===================================================== */
 
@@ -577,3 +577,24 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
   .tl-card .card-files{margin-top:4px}
 }
 @media(hover:none) and (max-width:680px){.to-top{bottom:8px;right:5px;width:34px;height:34px}}
+
+/* Document links use the same keyboard and theme controls as the project cards. */
+.report-shelf {border-block:1px solid var(--border);margin:0 0 24px;color:var(--text);scroll-margin-top:96px}
+.report-shelf summary {cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 3px;list-style:none;font-size:1rem}
+.report-shelf summary::-webkit-details-marker {display:none}
+.report-shelf summary>svg:first-child,.report-shelf summary:hover strong {color:var(--accent)}
+.report-total {font-size:.82rem;font-weight:600;line-height:1;padding:5px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.shelf-toggle {margin-left:auto;color:var(--muted)}
+.report-shelf[open] .shelf-toggle {transform:rotate(180deg)}
+.report-shelf ul {list-style:none;margin:0;padding:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.report-shelf li {min-width:0;display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:11px 3px}
+.report-subject {font-size:.91rem;line-height:1.38;font-weight:500;max-width:37ch}
+.report-shelf .editions {display:flex;flex-flow:row nowrap;flex-shrink:0;gap:6px;align-items:center}
+.report-shelf a {display:inline-flex;align-items:center;color:var(--text);font-size:.79rem;min-height:40px;padding:5px 9px;border-radius:8px;gap:5px;border:1px solid var(--border);text-decoration:none}
+.report-shelf a>b,.report-shelf a>span[aria-hidden] {color:var(--accent)}
+.report-shelf a>small {font-size:.76rem;color:var(--muted)}
+.report-shelf a:is(:hover,:focus-visible) {background:var(--accent-soft);border-color:var(--accent)}
+.report-shelf :is(summary,a):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width: 930px){.report-shelf ul {grid-template-columns:minmax(0,1fr)}.report-subject{max-width:none}}
+@media (max-width: 520px){.report-shelf li{gap:7px}.report-shelf a{padding:7px;min-height:44px}.report-shelf a>small{display:none}.report-subject{font-size:.87rem}.report-shelf .editions{gap:4px}}
+@media (max-width: 460px){.site-header .brand{gap:7px;font-size:.95rem}.site-header .brand-logo{width:26px;height:26px}}

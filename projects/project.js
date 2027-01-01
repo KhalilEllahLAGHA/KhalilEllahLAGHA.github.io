@@ -7,7 +7,7 @@
     document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=lang==='fr'?'EN':'FR';b.setAttribute('aria-label',lang==='fr'?'Switch to English':'Passer en français')});
     document.querySelectorAll('[data-alt-fr]').forEach(function(img){img.alt=img.getAttribute(lang==='fr'?'data-alt-fr':'data-alt-en')||img.alt});
     document.querySelectorAll('.report-link').forEach(function(a){var url=a.getAttribute(lang==='fr'?'data-fr':'data-en');if(url)a.href=url});
-    var title=document.querySelector('h1');if(title)document.title=(title.querySelector('[lang='+lang+']')||title).textContent+' — '+(lang==='fr'?'Lagha Khalil':'Khalil Lagha');
+    var title=document.querySelector('h1');if(title)document.title=(title.querySelector('[lang='+lang+']')||title).textContent+' — Khalil Portfolio';
     document.querySelectorAll('[data-label-fr]').forEach(function(el){el.setAttribute('aria-label',el.getAttribute(lang==='fr'?'data-label-fr':'data-label-en'))});
     set('kl-lang',lang);updateThemeLabel();
   }
